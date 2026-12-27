@@ -10,7 +10,9 @@ I’m Dhureen P, a third-year Electronics and Communication Engineering student 
 
 ## Review build
 
-Run `node tools/check.mjs` and `node tools/preview.mjs`, then open [the local review](http://127.0.0.1:8197/). Chrome users can run the optional regression suite in a second terminal with Node 24.
+See [the tactile studio guide](docs/TACTILE.md) for the new tour, renderer, assistant configuration and test coverage.
+
+Run `node tools/check.mjs` and `node tools/preview.mjs`, then open [the local review](http://127.0.0.1:8198/). Chrome users can run the optional regression suite in a second terminal with Node 24.
 
 ```sh
 npm install --prefix .qa --no-save playwright-core@1.66.1 @axe-core/playwright@4.14.1 lighthouse@13.9.1

@@ -22,20 +22,26 @@
       content="https://dhureen-p.workspace-068979.chatgpt.site/assets/cover.jpg"
     />
     <meta property="og:url" content="https://dhureen-p.workspace-068979.chatgpt.site/" />
-    <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/gate.avif" type="image/avif" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/bricolage.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="assets/thread0.webp" media="(min-width:601px)" as="image" />
     <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="paper.css" />
+
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Dhureen P",
         "url": "https://dhureen-p.workspace-068979.chatgpt.site/",
-        "sameAs": ["https://github.com/Dhureen-07", "https://www.linkedin.com/in/dhureen-p-447679315/"],
+        "sameAs": [
+          "https://github.com/Dhureen-07",
+          "https://www.linkedin.com/in/dhureen-p-447679315/"
+        ],
         "knowsAbout": ["Artificial intelligence", "Web development", "Electronics"]
       }
     </script>
     <script defer src="app.js"></script>
+    <script defer src="guide.js"></script>
     <script defer src="exhibit.js"></script>
     <script defer src="form.js"></script>
   </head>
@@ -47,7 +53,9 @@
       >
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a><a href="#work">Work</a
-        ><a href="#lab">Lab</a><a href="#skills">Skills</a><a class="mobile-link" href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a>
+        ><a href="#lab">Lab</a><a href="#skills">Skills</a
+        ><a class="mobile-link" href="#archive">Archive</a><a href="#about">About</a
+        ><a href="#contact">Contact</a>
         <button class="mobile-link" data-recruit>Recruiter view</button>
       </nav>
       <button class="recruit glass" data-recruit>
@@ -64,24 +72,32 @@
       <section id="home" aria-label="Becoming">
         <div class="stage">
           <div class="vista">
-            <div class="gate" aria-hidden="true">
-              <picture>
-                <source srcset="assets/gate.avif" type="image/avif" />
-                <img src="assets/gate.webp" width="1672" height="941" alt="" fetchpriority="high" />
-              </picture>
-              <div class="edge"></div>
-              <div class="corona"></div>
-              <canvas id="iris"></canvas>
+            <div class="gate">
+              <button class="model" aria-label="Turn the woven knot">
+                <picture>
+                  <source media="(max-width:600px)" srcset="assets/thread-phone.webp" />
+                  <img src="assets/thread0.webp" alt="" fetchpriority="high" />
+                </picture>
+              </button>
             </div>
-            <div class="inscription"><span>Building what’s next.</span><span>An engineer in evolution.</span></div>
             <div class="mast">
+              <div class="intro">Hi, I’m</div>
               <h1>DHUREEN P</h1>
-              <p>AI <i></i> Software <i></i> Engineering</p>
+              <p>
+                I build tools for reading handwriting, exploring libraries in 3D and making sense of
+                sensor data.
+              </p>
+              <div class="choices">
+                <a class="enter" href="#highlights">Follow the thread ↘</a
+                ><a href="#work">Explore work</a>
+              </div>
             </div>
           </div>
           <div class="exhibition" id="highlights" aria-label="Featured work">
             <article class="scene">
-              <img src="assets/chapter-0.webp" loading="lazy" width="1024" height="510" alt="" />
+              <button class="model" aria-label="Inspect KAAVAL">
+                <img src="assets/thread1.webp" loading="lazy" alt="" />
+              </button>
               <div class="legend">
                 <p class="caption">Applied AI</p>
                 <h2>KAAVAL</h2>
@@ -95,10 +111,12 @@
               </div>
             </article>
             <article class="scene">
-              <img src="assets/chapter-1.webp" loading="lazy" width="1024" height="510" alt="" />
+              <button class="model" aria-label="Inspect The Living Library">
+                <img src="assets/thread2.webp" loading="lazy" alt="" />
+              </button>
               <div class="legend">
                 <p class="caption">Spatial software</p>
-                <h2>The Living<br />Library</h2>
+                <h2>The Living <br />Library</h2>
                 <p>
                   What if you could walk through a library in your browser and pick a book off the
                   shelf?
@@ -109,10 +127,12 @@
               </div>
             </article>
             <article class="scene">
-              <img src="assets/chapter-2.webp" loading="lazy" width="1024" height="510" alt="" />
+              <button class="model" aria-label="Inspect LIC Experiments">
+                <img src="assets/thread3.webp" loading="lazy" alt="" />
+              </button>
               <div class="legend">
                 <p class="caption">Analog electronics</p>
-                <h2>LIC<br />Experiments</h2>
+                <h2>LIC <br />Experiments</h2>
                 <p>Designing a CMOS amplifier around a power budget of just 0.4 milliwatts.</p>
                 <button class="pill glass" data-project="4">
                   View project <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7" /></svg>
@@ -122,12 +142,12 @@
           </div>
           <div class="deck">
             <div class="status"><i></i>Available for internships</div>
-            <a class="enter" href="#highlights">Scroll to enter<span></span></a>
             <div class="tracks" hidden>
               <button data-cut="1" aria-label="Show KAAVAL"></button
               ><button data-cut="2" aria-label="Show The Living Library"></button
               ><button data-cut="3" aria-label="Show LIC Experiments"></button
-              ><a href="#work">All projects</a>
+              ><button id="prev" aria-label="Previous stop">←</button
+              ><button id="next" aria-label="Next stop">→</button><a href="#work">Exit tour</a>
             </div>
             <div class="tools">
               <a href="https://dhureen-p.workspace-068979.chatgpt.site/#recruiter"
@@ -176,14 +196,17 @@
             transport depend on one another.
           </p>
           <p class="note">
-            The proposal uses geospatial data and cooperating software agents to study cascading failures.
-            This illustration uses fixed rules, with no live data or validated forecasts.
+            The proposal uses geospatial data and cooperating software agents to study cascading
+            failures. This illustration uses fixed rules, with no live data or validated forecasts.
           </p>
           <div id="switches">
-            <button aria-pressed="true">Normal</button><button aria-pressed="false">Power loss</button
+            <button aria-pressed="true">Normal</button
+            ><button aria-pressed="false">Power loss</button
             ><button aria-pressed="false">Flooding</button>
           </div>
-          <label class="backup"><input type="checkbox" id="backup"> Add backup power to the pump</label>
+          <label class="backup"
+            ><input type="checkbox" id="backup" /> Add backup power to the pump</label
+          >
           <p id="scenario" aria-live="polite"></p>
         </div>
         <div class="district">
@@ -199,8 +222,8 @@
           <div class="eyebrow">Interactive study &nbsp; / &nbsp; WebGL</div>
           <h2>One continuous line</h2>
           <p>
-            Three crossings, a single loop. I used the shape of a trefoil knot to explore how a moving
-            reflection can make a surface feel solid.
+            Three crossings, a single loop. I used the shape of a trefoil knot to explore how a
+            moving reflection can make a surface feel solid.
           </p>
           <p>
             Drag to rotate or use the arrow keys. Change the finish to see how it catches the light.
@@ -245,8 +268,11 @@
       <section class="pad" id="archive">
         <div class="eyebrow">Learning archive</div>
         <h2>Credentials</h2>
-        <label class="filter">Filter credentials
-          <select id="kind"><option value="">All records</option></select>
+        <label class="filter"
+          >Filter credentials
+          <select id="kind">
+            <option value="">All records</option>
+          </select>
         </label>
         <div id="certs"></div>
         <button class="pill light" id="more" aria-expanded="false">Show all 12 credentials</button>
@@ -259,38 +285,38 @@
         </div>
         <div>
           <p class="bio">
-            I’m Dhureen, a third-year electronics and communication engineering student at the National
-            Institute of Engineering, Mysuru.
+            I’m Dhureen, a third-year electronics and communication engineering student at the
+            National Institute of Engineering, Mysuru.
           </p>
           <p>
             My favourite question is “what happens underneath?” It’s taken me from tracing a signal
             through an amplifier to exploring how a language model handles a handwritten report.
           </p>
           <p>
-            I’m looking for internships in applied AI and software engineering. I’m also interested in
-            the hardware that puts software to work.
+            I’m looking for internships in applied AI and software engineering. I’m also interested
+            in the hardware that puts software to work.
           </p>
           <details>
             <summary>Education &amp; engineering</summary>
             <p>
-              B.E. in Electronics and Communication Engineering, 2024–2028 (expected). CGPA 8.5/10. My
-              lab work includes CMOS simulation in LTspice and motor speed control in MATLAB and
+              B.E. in Electronics and Communication Engineering, 2024–2028 (expected). CGPA 8.5/10.
+              My lab work includes CMOS simulation in LTspice and motor speed control in MATLAB and
               Simulink.
             </p>
           </details>
           <details>
             <summary>Community &amp; leadership</summary>
             <p>
-              I’ve worked on events with the NIE IEEE Student Branch, media and visuals with Anvaya NIE
-              IUCEE, and the technical committee at Deccterous NIE. I represented Internshala on campus and took part in the Parivarthan
-              hackathon with Team BLADE.
+              I’ve worked on events with the NIE IEEE Student Branch, media and visuals with Anvaya
+              NIE IUCEE, and the technical committee at Deccterous NIE. I represented Internshala on
+              campus and took part in the Parivarthan hackathon with Team BLADE.
             </p>
           </details>
           <details>
             <summary>Football &amp; music</summary>
             <p>
-              I’ve captained a football team and led event volunteers. Outside the lab, I make time for
-              football and music.
+              I’ve captained a football team and led event volunteers. Outside the lab, I make time
+              for football and music.
             </p>
           </details>
         </div>
@@ -304,15 +330,36 @@
         I’m looking for AI and software engineering internships. I’d love to help a team automate
         document review, connect sensors to software or test a research idea in a working prototype.
       </p>
-      <a class="email" href="https://dhureen-p.workspace-068979.chatgpt.site/#contact">Contact Dhureen</a>
+      <a class="email" href="https://dhureen-p.workspace-068979.chatgpt.site/#contact"
+        >Contact Dhureen</a
+      >
       <div class="end">
         <a href="https://github.com/Dhureen-07">GitHub</a
         ><a href="https://github.com/Dhureen-07/becoming">Site source</a
         ><a href="https://www.linkedin.com/in/dhureen-p-447679315/">LinkedIn</a
-        ><a href="https://dhureen-p.workspace-068979.chatgpt.site/#recruiter">Résumé</a><button data-recruit>Recruiter view</button
-        ><a href="#home">Back to top</a>
+        ><a href="https://dhureen-p.workspace-068979.chatgpt.site/#recruiter">Résumé</a
+        ><button data-recruit>Recruiter view</button><a href="#home">Back to top</a>
       </div>
     </footer>
+    <button id="ask" aria-haspopup="dialog">✳ Ask BECOMING</button>
+    <dialog id="guide" aria-labelledby="guideTitle">
+      <button class="round" id="dismiss" aria-label="Close assistant">×</button>
+      <h2 id="guideTitle">Ask BECOMING</h2>
+      <p id="mode">Local evidence finder</p>
+      <div id="starters">
+        <button>How does OCR work in KAAVAL?</button
+        ><button>What did Dhureen build with ESP32?</button><button>Explain retrieval</button>
+      </div>
+      <div id="messages" role="log" aria-live="polite"></div>
+      <form id="question">
+        <input
+          required
+          maxlength="600"
+          aria-label="Your question"
+          placeholder="Ask about a project or concept"
+        /><button>Send</button>
+      </form>
+    </dialog>
     <dialog id="detail" aria-labelledby="dialogTitle">
       <button class="close round" aria-label="Close details" autofocus>×</button>
       <div id="inside"></div>

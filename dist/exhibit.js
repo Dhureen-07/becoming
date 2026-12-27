@@ -3,13 +3,12 @@
   const stage = document.querySelector('.stage');
   const get = (selector) => stage.querySelector(selector);
   const gate = get('.gate'),
-    rim = get('.edge'),
     mast = get('.mast');
   const gallery = get('.exhibition'),
     enter = get('.enter'),
     tracks = get('.tracks');
   const scenes = Array.from(gallery.children);
-  const cuts = Array.from(tracks.querySelectorAll('button'));
+  const cuts = Array.from(tracks.querySelectorAll('[data-cut]'));
   const enabled = matchMedia('(prefers-reduced-motion: no-preference) and (min-height:440px)');
   const clamp = (v) => Math.min(1, Math.max(0, v));
   const ease = (v) => clamp(v) ** 2 * (3 - 2 * clamp(v));
@@ -23,82 +22,121 @@
     pointerX = 0,
     pointerY = 0;
 
-  // Perspective projection of embers at different distances. No idle animation loop.
-  const dust = document.createElement('canvas');
-  dust.setAttribute('aria-hidden', 'true');
-  get('.vista').insertBefore(dust, mast);
-  const ctx = dust.getContext('2d');
-  const embers = Array.from({ length: 96 }, (_, i) => ({
-    x: Math.cos(i * 4.151) * (0.09 + (i % 9) * 0.065),
-    y: Math.sin(i * 2.72) * 0.27 + 0.09,
-    depth: 0.5 + ((i * 37) % 97) / 72,
-  }));
-  function projectEmbers(approach, cx, cy) {
-    if (!ctx) return;
-    ctx.clearRect(0, 0, width, height);
-    ctx.lineCap = 'round';
-    for (const point of embers) {
-      const z = point.depth - approach * 1.5;
-      if (z < 0.14) continue;
-      const u = (point.x * width + x * 12) / z,
-        v = (point.y * height + y * 6) / z;
-      const streak = 0.002 + (0.038 * approach) / z;
-      ctx.lineWidth = Math.min(2, 1 / z);
-      ctx.strokeStyle = 'rgba(255,161,74,' + Math.min(0.8, (0.29 + approach * 0.6) / z) + ')';
-      ctx.beginPath();
-      ctx.moveTo(cx + u, cy + v);
-      ctx.lineTo(cx + u * (1 + streak), cy + v * (1 + streak));
-      ctx.stroke();
-    }
+  const models = Array.from(stage.querySelectorAll('.model'));
+  let focusTarget,
+    renderer,
+    loading,
+    activeModel = -1,
+    angle = 0,
+    lastDraw = 0;
+  const canvas = document.createElement('canvas');
+  canvas.setAttribute('aria-hidden', 'true');
+  function retire() {
+    canvas.remove();
+    renderer?.dispose();
+    renderer = null;
+    activeModel = -1;
   }
-  // A split brass aperture, projected in the same coordinates as the portal plate.
-  // Each vane twists in depth, with a bevel that catches the travelling light.
-  const iris = get('#iris');
-  const pen = iris.getContext('2d');
-  const inscription = get('.inscription');
-  function aperture(depth) {
-    if (!pen) return;
-    const size = iris.width;
-    pen.setTransform(size / 3, 0, 0, size / 3, size / 2, size / 2);
-    pen.clearRect(-1.5, -1.5, 3, 3);
-    if (depth > 0.64) return;
-    pen.globalAlpha = 1 - ease(depth / 0.64);
-    const phase = x * 0.42 + depth * 1.6;
-    for (let i = 0; i < 108; i++) {
-      const a = Math.PI * (0.59 + (1.82 * i) / 107);
-      const twist = 3 * a + phase * 4;
-      const span =
-        (0.13 + 0.105 * Math.cos(twist)) * (1 - 0.78 * Math.max(0, -Math.sin(a)) ** 6) +
-        depth * 0.72;
-      function point(t, side) {
-        const z = t * 0.19 * Math.sin(twist + t) + depth * t;
-        const r = (1.022 + span * t) / (1 - z * 0.31);
-        const angle = a + t * (0.11 + y * 0.1) + side * 0.036;
-        return [Math.cos(angle) * r + x * z * 0.25, Math.sin(angle) * r + y * z * 0.25];
+  canvas.addEventListener('webglcontextlost', (e) => {
+    e.preventDefault();
+    retire();
+  });
+  function paint(index) {
+    if (!enabled.matches || document.hidden || index < 0 || scrollY > length + height * 0.5) {
+      if (renderer) retire();
+      return;
+    }
+    if (!renderer) return;
+    if (!models[index]) return;
+    if (activeModel !== index) {
+      activeModel = index;
+      models[index].append(canvas);
+    }
+    const size = Math.min(
+      innerWidth < 700 ? 460 : 820,
+      Math.ceil(models[index].offsetWidth * Math.min(1.4, devicePixelRatio)),
+    );
+    if (performance.now() - lastDraw < 28 && frame && position !== goal) return;
+    lastDraw = performance.now();
+    renderer.draw(
+      index,
+      (index === 0 ? angle : 0) + x * 0.76 + (position - index) * 0.42,
+      y * 0.6,
+      size,
+    );
+  }
+  async function activate() {
+    if (renderer || loading || !enabled.matches || navigator.connection?.saveData) return;
+    loading = true;
+    try {
+      const lib = await import('./studio.js');
+      if (enabled.matches && scrollY < length + height * 0.5 && !document.hidden) {
+        renderer = lib.studio(canvas);
+        schedule();
       }
-      const root = point(0, 0),
-        tip = point(1, 0);
-      const shine = Math.pow(0.5 + 0.5 * Math.sin(twist * 2 + y * 4), 4);
-      const metal = pen.createLinearGradient(...root, ...tip);
-      metal.addColorStop(0, '#ff9944');
-      metal.addColorStop(0.17, '#532812');
-      metal.addColorStop(0.62, 'hsl(34 48% ' + (19 + shine * 54) + '%)');
-      metal.addColorStop(0.93, '#261712');
-      metal.addColorStop(1, '#ffdcb3');
-      pen.beginPath();
-      pen.moveTo(...root);
-      pen.quadraticCurveTo(...point(0.55, 0), ...tip);
-      pen.lineTo(...point(1, 1));
-      pen.quadraticCurveTo(...point(0.55, 1), ...point(0, 1));
-      pen.fillStyle = metal;
-      pen.fill();
+    } catch {
+      retire();
+    } finally {
+      loading = false;
     }
   }
-  function sizeIris() {
-    iris.width = iris.height = Math.min(960, Math.ceil(iris.clientWidth * devicePixelRatio));
-    aperture(0);
+  models.forEach((model, i) => {
+    model.onclick = () => {
+      if (i) scenes[i - 1].querySelector('.legend button').click();
+      else {
+        angle += 0.62;
+        model.style.rotate = angle + 'rad';
+        activate();
+        schedule();
+      }
+    };
+    model.onpointerenter = activate;
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) retire();
+  });
+  enabled.addEventListener('change', retire);
+  const stops = ['kaaval', 'library', 'lic'];
+  function openStop(i) {
+    if (enabled.matches) {
+      activate();
+      jump(i + 1);
+    }
+    else scenes[i].scrollIntoView();
   }
-  let focusTarget;
+  stops.forEach((name, i) => {
+    scenes[i].id = 'tour-' + name;
+    const link = document.createElement('a');
+    link.href = '#tour-' + name;
+    link.textContent = 'Link to stop';
+    link.className = 'permalink';
+    scenes[i].lastElementChild.append(link);
+  });
+  function follow() {
+    const index = stops.findIndex((s) => location.hash === '#tour-' + s);
+    if (index >= 0) openStop(index);
+  }
+  addEventListener('hashchange', follow);
+  get('#prev').onclick = () =>
+    position < 1.65 ? scrollTo({ top: 0, behavior: 'smooth' }) : jump(Math.floor(position - 0.6));
+  get('#next').onclick = () =>
+    position > 2.65
+      ? document.querySelector('#work').scrollIntoView()
+      : jump(Math.floor(position + 1.4));
+  let start;
+  gallery.addEventListener('touchstart', (e) => (start = e.touches[0]), { passive: true });
+  gallery.addEventListener(
+    'touchend',
+    (e) => {
+      if (!start || !enabled.matches) return;
+      const end = e.changedTouches[0],
+        dx = end.clientX - start.clientX;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(end.clientY - start.clientY) * 2)
+        get(dx < 0 ? '#next' : '#prev').click();
+      start = null;
+    },
+    { passive: true },
+  );
   function render() {
     // The portal centre is measured on the source plate, before camera transforms.
     const enterDepth = clamp(position);
@@ -107,14 +145,13 @@
     const cameraX = (width / 2 - axis) * approach + x * width * 0.009;
     const cameraY = (height / 2 - horizon) * approach + y * height * 0.006;
     const opening = position > 0.27;
+    mast.inert = position > 0.34;
+    gate.inert = position > 0.34;
     get('.vista').style.visibility = position >= 1 ? 'hidden' : '';
     if (position < 1) {
-      aperture(approach);
-      inscription.style.opacity = 1 - ease(position / 0.28);
-      projectEmbers(approach, axis + cameraX, horizon + cameraY);
       gate.style.transform =
         'translate3d(' + cameraX + 'px,' + cameraY + 'px,0) scale(' + zoom + ')';
-      rim.style.transform = 'translateX(' + x * -0.8 + '%) scale(' + (1 + approach * 0.7) + ')';
+
       mast.style.transform =
         'translate3d(' +
         -x * 0.5 +
@@ -128,6 +165,10 @@
     enter.style.visibility = position > 0.34 ? 'hidden' : '';
     enter.style.opacity = 1 - ease(position / 0.34);
     tracks.hidden = position < 0.8;
+    document.body.classList.toggle('in-tour', !tracks.hidden && scrollY < length + height * 0.55);
+    const activeIndex = Math.min(3, Math.floor(position + 0.4));
+    paint(activeIndex);
+    cuts.forEach((cut, i) => cut.setAttribute('aria-pressed', activeIndex === i + 1));
     gallery.style.visibility = opening ? '' : 'hidden';
     if (opening && position < 1) {
       const aperture =
@@ -183,11 +224,15 @@
     frame = done ? 0 : requestAnimationFrame(update);
   }
   function schedule() {
-    if (!frame) frame = requestAnimationFrame(update);
+    if (enabled.matches && !frame) frame = requestAnimationFrame(update);
   }
   function read() {
     if (!enabled.matches) return;
     const next = clamp(scrollY / length) * 4;
+    if (scrollY > length + height * 0.5) {
+      document.body.classList.remove('in-tour');
+      if (renderer) retire();
+    }
     if (next === goal) return;
     goal = next;
     if (Math.abs(position - goal) > 1.2) position = goal;
@@ -198,24 +243,22 @@
     cancelAnimationFrame(frame);
     frame = 0;
     if (!enabled.matches) {
-      [gate, rim, mast, inscription, get('.vista'), gallery, enter, ...scenes].forEach((el) =>
+      [gate, mast, get('.vista'), gallery, enter, ...scenes].forEach((el) =>
         el.removeAttribute('style'),
       );
-      sizeIris();
-      dust.hidden = true;
+      retire();
+      mast.inert = gate.inert = false;
       tracks.hidden = true;
+      document.body.classList.remove('in-tour');
       scenes.forEach((scene) => {
         scene.inert = false;
         for (const el of scene.children) el.removeAttribute('style');
       });
       return;
     }
-    sizeIris();
+
     height = stage.offsetHeight;
     width = stage.offsetWidth;
-    dust.hidden = false;
-    dust.width = width;
-    dust.height = height;
     length = stage.parentElement.offsetHeight - height;
     gate.style.transform = 'none';
     const box = gate.getBoundingClientRect();
@@ -232,6 +275,7 @@
     if (!enabled.matches) return;
     e.preventDefault();
     focusTarget = e.detail === 0 ? 1 : 0;
+    activate();
     jump(1);
   });
   cuts.forEach(
@@ -243,6 +287,7 @@
   );
   stage.addEventListener('pointermove', (e) => {
     if (!enabled.matches || position >= 4) return;
+    if (e.pointerType === 'touch') activate();
     pointerX = e.clientX / width - 0.5;
     pointerY = e.clientY / height - 0.5;
     schedule();
@@ -256,4 +301,5 @@
   addEventListener('resize', measure);
   enabled.addEventListener('change', measure);
   measure();
+  follow();
 })();

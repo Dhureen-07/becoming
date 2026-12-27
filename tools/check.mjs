@@ -3,9 +3,9 @@ import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 const page = readFileSync('dist/index.html', 'utf8');
 const js = readFileSync('dist/app.js', 'utf8');
-for (const f of ['app.js', 'form.js', 'exhibit.js'])
+for (const f of ['app.js', 'form.js', 'exhibit.js','guide.js','studio.js'])
   execFileSync(process.execPath, ['--check', 'dist/' + f]);
-const css = readFileSync('dist/style.css', 'utf8');
+const css = readFileSync('dist/style.css','utf8')+readFileSync('dist/paper.css','utf8');
 for (const [, path] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
   assert.ok(existsSync('dist/' + path), path);
 }
@@ -30,7 +30,9 @@ for (let i = 0; i < 3; i++) {
 }
 for (let id = 51; id <= 59; id++) assert.ok(existsSync('dist/assets/credentials/' + id + '.jpg'));
 assert.ok(js.includes('The Living Library'));
-assert.ok(page.includes('srcset="assets/gate.avif"'));
+for (const name of ['thread-phone','thread0','thread1','thread2','thread3'])
+  assert.ok(existsSync('dist/assets/'+name+'.webp'));
+assert.ok(page.includes('src="assets/thread0.webp"'));
 assert.ok(page.includes('id="network"') && page.includes('id="kind"'));
 for (const file of ['app.js','index.html','exhibit.js','style.css','form.js']) {
   assert.doesNotMatch(readFileSync('dist/'+file,'utf8'), /mailto:|PRIVATE KEY|Dhureen-P-Resume\.pdf|github_pat_|ghp_[a-z0-9]{20,}/i);

@@ -5,7 +5,7 @@ const require = createRequire(new URL('../.qa/test.cjs', import.meta.url));
 const { chromium } = require('playwright-core');
 const Axe = require('@axe-core/playwright').default;
 const browser = await chromium.launch({ channel: 'chrome', args: ['--enable-unsafe-swiftshader'] });
-const base = 'http://127.0.0.1:8197/';
+const base = 'http://127.0.0.1:8198/';
 const errors = [];
 try {
   for (const [width, height] of [
@@ -59,6 +59,17 @@ try {
       if (violations.length) errors.push(name + ' ' + violations.map((v) => v.id));
     };
     await shot('entry');
+    if (width === 390 || width === 1440) {
+      await click('#ask');
+      await click('#starters button');
+      await p.waitForSelector('#messages button');
+      await check('#messages', /KAAVAL/);
+      await click('#messages button');
+      await check('#dialogTitle', /KAAVAL/);
+      await escape();
+      await p.evaluate(() => scrollTo({ top: 0, behavior: 'instant' }));
+      await p.waitForTimeout(600);
+    }
     assert(
       await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
       String(width),

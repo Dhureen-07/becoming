@@ -1,6 +1,10 @@
 # Project status · 27 December 2026
 
-## Review candidate
+## Tactile review branch
+
+The new candidate starts from 04906e8. See [the studio guide](docs/TACTILE.md) for build details and the assistant’s live service requirements.
+
+## Earlier review candidate
 
 See [verification and release notes](docs/REVIEW.md). The candidate has 137 runtime files, nine projects, six evidence areas and twelve credentials. The published manifest remains at version 3. No new publication or synchronization has run as part of this work.
 
