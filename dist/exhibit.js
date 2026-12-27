@@ -266,19 +266,37 @@
         'svh,0)';
     });
   }
+  // Exact critically damped response. Carry velocity through reversals on any refresh rate.
+  function spring(ms) {
+    let speed = 0;
+    return (value, target, dt) => {
+      const offset = value - target;
+      const decay = Math.exp(-dt / ms);
+      const travel = (speed + offset / ms) * dt;
+      speed = (speed - travel / ms) * decay;
+      const next = (offset + travel) * decay;
+      if (Math.abs(next) + Math.abs(speed * ms) < 0.0002) {
+        speed = 0;
+        return target;
+      }
+      return target + next;
+    };
+  }
+  const turn = spring(68);
+  const followX = spring(34);
+  const followY = spring(34);
+  const inspectMotion = inspection.map(() => spring(46));
   function update(t) {
     const dt = lastTime ? Math.min(40, t - lastTime) : 16;
     const blend = 1 - Math.exp(-dt / 70);
     const previous = position;
-    angle += (targetAngle - angle) * (1 - Math.exp(-dt / 124));
-    if (Math.abs(angle - targetAngle) < 0.0005) angle = targetAngle;
+    angle = turn(angle, targetAngle, dt);
     lastTime = t;
     position += (goal - position) * blend;
-    x += (pointerX - x) * blend;
-    y += (pointerY - y) * blend;
+    x = followX(x, pointerX, dt);
+    y = followY(y, pointerY, dt);
     for (let i = 1; i < 4; i++) {
-      inspection[i] += (targets[i] - inspection[i]) * blend;
-      if (Math.abs(targets[i] - inspection[i]) < 0.001) inspection[i] = targets[i];
+      inspection[i] = inspectMotion[i](inspection[i], targets[i], dt);
     }
     dusk += (desired - dusk) * blend;
     if (Math.abs(dusk - desired) < 0.002) dusk = desired;
@@ -286,7 +304,9 @@
       angle === targetAngle &&
       dusk === desired &&
       inspection.every((v, i) => v === targets[i]) &&
-      Math.abs(goal - position) + Math.abs(x - pointerX) + Math.abs(y - pointerY) < 0.0005;
+      x === pointerX &&
+      y === pointerY &&
+      Math.abs(goal - position) < 0.0005;
     if (done) {
       position = goal;
       x = pointerX;

@@ -1,5 +1,13 @@
 # Project status · 27 December 2026
 
+## Homepage and motion follow-up
+
+[Desktop](docs/motion/intro1440.webp) · [Phone](docs/motion/intro390.webp). Replaced the introduction below the name and adjusted clearance on short phones and tablets. Run `node tools/intro.cjs` against the preview. All 13 portrait sizes cleared the arch by 11 px or more. Smoke, Atelier, inspection and export checks passed.
+
+The knot, pointer response and inspection controls now retain velocity through direction changes with critical damping. In isolated 12-second GPU sweeps the knot, reports, shelf and board averaged 60, 60, 59.9 and 60 draws/s with 17 ms p95 intervals. The shelf dropped to 32.7 under concurrent browser testing. Display presentation remains unmeasured.
+
+The five outstanding checks remain open. Three emulated mobile cold starts passed with `node tools/cold.cjs --mobile`. Physical mobile startup and touch testing need an attached device. Browser accessibility and keyboard checks passed without a spoken reader. Live AI is unconfigured. Five issuer pages matched and Google Prompting Essentials remains unconfirmed. The prior quality estimate below has not been rescored.
+
 [Latest motion and Featured review](MOTION_REVIEW.md) · 12 zoomable previews, Datathon first, 37/42 scoped checks and a 93.69/100 mixed estimate. Production remains unchanged.
 
 ## Previous Atelier review

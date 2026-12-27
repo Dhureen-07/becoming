@@ -9,7 +9,9 @@ const assert = require('node:assert/strict');
       args: ['--enable-gpu', '--use-angle=d3d11'],
     });
     try {
+      const mobile = process.argv.includes('--mobile');
       const context = await browser.newContext({
+        ...(mobile && { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 3 }),
         colorScheme: preference === 'dark' ? 'light' : 'dark',
         storageState: {
           cookies: [],
