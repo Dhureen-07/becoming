@@ -92,8 +92,13 @@ try {
           .evaluate((e) => !!e.style.getPropertyValue('--mx')),
       );
     }
-    if (width === 390) await p.locator('.item').nth(1).tap();
-    else await p.locator('.item').nth(1).click();
+    assert.deepEqual(await p.locator('.item b').allTextContents(), [
+      'Datathon 2026',
+      'GenAI Powered Data Analytics',
+      'Introduction to Internet of Things',
+    ]);
+    if (width === 390) await p.locator('.item').nth(2).tap();
+    else await p.locator('.item').nth(2).click();
     await p.locator('.print img').evaluate((el) => el.decode());
     await audit('credential');
     await p.click('.zoom button');
@@ -107,7 +112,7 @@ try {
     assert(
       await p
         .locator('.item')
-        .nth(1)
+        .nth(2)
         .evaluate((el) => document.activeElement === el),
     );
     await p.click('#find');

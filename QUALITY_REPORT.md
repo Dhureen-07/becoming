@@ -1,5 +1,9 @@
 # BECOMING · Ivory and Obsidian Atelier
 
+[Latest motion and Featured review](MOTION_REVIEW.md) · 12 zoomable previews, Datathon first, 37/42 scoped checks and a 93.69/100 mixed estimate. Production remains unchanged.
+
+## Previous Atelier review
+
 Review candidate built on [265dbe3](https://github.com/Dhureen-07/becoming/commit/265dbe32474c328c11361aedc4a25c1de5363bde) in [review/tactile-studio](https://github.com/Dhureen-07/becoming/tree/review/tactile-studio). The [loopback preview](http://127.0.0.1:8198/) runs on this workstation. [Production](https://dhureen-p.workspace-068979.chatgpt.site/) remains on its existing release.
 
 ## Experience

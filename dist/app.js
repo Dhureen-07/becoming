@@ -250,22 +250,24 @@ const certs = [
     'Participation',
     'Participation in a Student Partner training webinar.',
   ],
-  [null, 'Claude 101', 'Anthropic', 'Online course', 'An introduction to working with Claude.'],
+  [64, 'Claude 101', 'Anthropic', 'Online course', 'An introduction to working with Claude.'],
   [
-    null,
+    65,
     'Introduction to Prompt Engineering for Generative AI',
     'LinkedIn Learning',
     'Online course',
-    'An introductory course on writing prompts for generative AI.',
+    'Completed on 23 March 2025. The course covered AI prompting and prompt engineering.',
   ],
   [
-    null,
+    63,
     'Datathon 2026',
     'Karnataka State Police',
     'Participation',
-    'Participation and successful submission in the 2026 Datathon.',
+    'I participated in the Karnataka State Police Datathon 2026 and successfully submitted my entry.',
   ],
 ];
+// Rank the gallery independently of the stable indices used by skills and related projects.
+const archiveOrder = [11, 0, 1, 2, 9, 10, 3, 6, 4, 5, 7, 8];
 const skills = [
   [
     'Applied AI',
@@ -570,7 +572,7 @@ function credential(i) {
     type,
     title,
     `<p><b>${issuer}</b></p>${print}
- <p>${desc}</p>${key ? '<a href="https://coursera.org/verify/' + key + '">Verify on Coursera ↗</a>' : ''}
+ <p>${desc}</p>${key ? '<a href="https://coursera.org/verify/' + key + '">' + (i === 3 ? 'Coursera record ↗ (details unconfirmed)' : 'Verify on Coursera ↗') + '</a>' : ''}
  <h3>Related work</h3><p>${reason}</p>
  <button class="jump" data-project="${related}" data-origin="${i}">${projects[related][0]} ↗</button>
  <p class="topics">${topics.replaceAll('|', ' · ')}</p>`,
@@ -603,9 +605,10 @@ function archive(full) {
   $('#more').textContent = full
     ? 'Show featured credentials'
     : 'Show all ' + certs.length + ' credentials';
-  wall.innerHTML = certs
+  wall.innerHTML = archiveOrder
     .slice(0, full ? certs.length : 3)
-    .map(([id, title, issuer, type], i) => {
+    .map((i) => {
+      const [id, title, issuer, type] = certs[i];
       if (
         (kind.value && kind.value !== type) ||
         (subject.value && !connections[i][0].split('|').includes(subject.value))

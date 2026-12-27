@@ -1,7 +1,44 @@
 import * as T from 'three';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 const V = T.Vector3;
+// Bake local transforms into a single buffer per rigid material layer.
+// Separate the one book that slides out and keep each inspection plane independent.
+function batch(group, index) {
+  const layers = new Map();
+  for (const m of group.children.slice()) {
+    if (m.geometry.type === 'TubeGeometry') continue;
+    const key = [
+      m.material.color.getHex(),
+      index === 2 ? 0 : m.position.z,
+      !!m.userData.selected,
+    ].join('/');
+    if (!layers.has(key)) layers.set(key, []);
+    layers.get(key).push(m);
+  }
+  for (const parts of layers.values()) {
+    if (parts.length < 2) continue;
+    const first = parts[0];
+    const buffers = parts.map((m) => {
+      m.updateMatrix();
+      const geo = m.geometry.index ? m.geometry.toNonIndexed() : m.geometry;
+      return geo
+        .applyMatrix4(m.matrix)
+        .translate(-first.position.x, -first.position.y, -first.position.z);
+    });
+    const merged = mergeGeometries(buffers);
+    for (const part of parts) {
+      part.geometry.dispose();
+      if (part !== first) {
+        group.remove(part);
+        part.material.dispose();
+      }
+    }
+    first.rotation.set(0, 0, 0);
+    first.geometry = merged;
+  }
+}
 const cream = 0xffefca,
   ink = 0x34213a,
   copper = 0xee5421,
@@ -15,8 +52,10 @@ function exhibit(index) {
     if (index && geo.type !== 'TubeGeometry') {
       const wood = color === 0xb36738 || color === 0x87452f;
       const foil = color === 0xffc164 || color === 0xffb347;
-      obj.material.roughness = foil ? 0.26 : wood ? 0.55 : 0.81;
-      obj.material.metalness = foil ? 0.43 : 0;
+      const solder = color === 0xc4c2b9;
+      const lacquer = color === 0x286157 || color === mint;
+      obj.material.roughness = solder ? 0.31 : foil ? 0.28 : lacquer ? 0.39 : wood ? 0.53 : 0.81;
+      obj.material.metalness = solder ? 0.78 : foil ? 0.64 : 0;
       obj.material.customProgramCacheKey = () => (wood ? 'ash' : 'paper');
       obj.material.onBeforeCompile = (shader) => {
         shader.vertexShader =
@@ -31,9 +70,9 @@ function exhibit(index) {
             '#include <color_fragment>',
             '#include <color_fragment>\n' +
               'float pulp=fract(sin(dot(floor(grain*164.),vec3(12.73,7.19,31.41)))*4358.);' +
-              'diffuseColor.rgb*=.93+.14*pulp;' +
+              'diffuseColor.rgb*=1.+.15*(pulp-.5)*(1.-smoothstep(.6,2.,length(fwidth(grain))*100.));' +
               (wood
-                ? 'diffuseColor.rgb*=.91+.09*sin(grain.y*144.+3.*sin(grain.x*3.+grain.z*5.));'
+                ? 'float growth=grain.y*73.+2.*sin(grain.x*3.+grain.z*5.)+.8*sin(grain.x*7.+grain.y*14.);diffuseColor.rgb*=.95+(.07*sin(growth)+.04*sin(3.*growth))*(1.-smoothstep(.7,3.,fwidth(growth)));'
                 : ''),
           );
       };
@@ -44,11 +83,17 @@ function exhibit(index) {
     return obj;
   }
   function box(x, y, z, w, h, d, c, r = 0.045) {
-    return mesh(new RoundedBoxGeometry(w, h, d, 2, r), c, x, y, z);
+    // Thin foil and page edges project to just a few pixels at tour scale.
+    const thin = Math.min(w, h, d);
+    const geometry =
+      thin < 0.05
+        ? new T.BoxGeometry(w, h, d)
+        : new RoundedBoxGeometry(w, h, d, thin < 0.4 ? 1 : 2, r);
+    return mesh(geometry, c, x, y, z);
   }
   function line(points, r, c) {
     const curve = new T.CatmullRomCurve3(points.map((p) => new V(...p)));
-    return mesh(new T.TubeGeometry(curve, 64, r, 9), c);
+    return mesh(new T.TubeGeometry(curve, index === 3 ? 160 : 84, r, 12), c);
   }
   if (index === 0) {
     // Interwoven strands follow the parallel-transport frame of a closed trefoil.
@@ -77,7 +122,26 @@ function exhibit(index) {
         new T.TubeGeometry(strand, 840, 0.249, 18, true),
         [0xff6821, 0xff853c, 0xe74a19][j],
       );
-      tube.material.roughness = 0.83;
+      // Bake occlusion where a filament meets its neighbours. This stays fixed to the twist.
+      const geom = tube.geometry,
+        occlusion = [];
+      for (let ring = 0; ring <= 840; ring++) {
+        const axis = path.getPointAt(ring / 840);
+        const local = new V().fromBufferAttribute(geom.attributes.position, ring * 19);
+        const center = local.addScaledVector(
+          new V().fromBufferAttribute(geom.attributes.normal, ring * 19),
+          -0.249,
+        );
+        const outward = center.sub(axis).normalize();
+        for (let k = 0; k <= 18; k++) {
+          const n = new V().fromBufferAttribute(geom.attributes.normal, ring * 19 + k);
+          const shade = 0.63 + 0.37 * T.MathUtils.smoothstep(outward.dot(n), -0.66, 0.42);
+          occlusion.push(shade, shade, shade);
+        }
+      }
+      geom.setAttribute('color', new T.Float32BufferAttribute(occlusion, 3));
+      tube.material.vertexColors = true;
+      tube.material.roughness = 0.74;
       tube.material.onBeforeCompile = (shader) => {
         shader.vertexShader =
           'varying vec2 weave;\n' +
@@ -90,8 +154,17 @@ function exhibit(index) {
        float yarn=weave.y*16.+weave.x*82.;
        float fiber=sin(yarn*6.28318)*.14+sin(yarn*18.84955)*.06;
        float nap=fract(sin(dot(floor(weave*vec2(3600.,220.)),vec2(29.33,78.23)))*4318.);
-       diffuseColor.rgb*=.89+.18*nap+fiber*(1.-smoothstep(.25,.85,fwidth(yarn)));`,
+       float threadDetail=1.-smoothstep(.18,.66,fwidth(yarn));
+       diffuseColor.rgb*=.97+(.13*nap-.065+fiber)*threadDetail;`,
           );
+        shader.fragmentShader = shader.fragmentShader.replace(
+          '#include <normal_fragment_maps>',
+          `
+          #include <normal_fragment_maps>
+          vec3 tangent=cross(normal,vec3(0.,1.,0.));
+          normal=normalize(normal+tangent*(cos(yarn*6.28318)*.11+(nap-.5)*.06)*threadDetail);
+        `,
+        );
       };
     }
     group.rotation.z = 0.32;
@@ -112,6 +185,10 @@ function exhibit(index) {
         0.03,
         i === 0 ? copper : ink,
       );
+    // A recessed index and a brass edge pick up the moving light.
+    for (let j = 0; j < 3; j++) {
+      box(1.54, 1.67 - j * 0.13, 0.61, 0.22, 0.035, 0.018, 0xffc164, 0.007);
+    }
     // The brass rail marks the line being read.
     box(0.48, 0.38, 0.68, 3.35, 0.18, 0.19, mint);
     box(0.48, 0.38, 0.79, 3.18, 0.034, 0.02, 0xffc164);
@@ -142,6 +219,19 @@ function exhibit(index) {
       const x = ((i % 9) - 4) * 0.425,
         y = (i < 9 ? -1.77 : 0.09) + h / 2;
       box(x, y, 0, 0.39, h, 1.07, [cream, copper, mint, blue, ink][i % 5]);
+      // Exposed page block and two raised spine ribs, attached to the sliding book.
+      box(x, y + h / 2 - 0.01, -0.015, 0.31, 0.042, 0.97, 0xf2dfb6, 0.012);
+      for (const side of [-1, 1])
+        box(
+          x + side * 0.18,
+          y,
+          0,
+          0.035,
+          h + 0.028,
+          1.075,
+          [cream, copper, mint, blue, ink][i % 5],
+          0.012,
+        );
       for (const shift of [0.09, 0.16])
         box(x, y - h / 2 + shift, 0.54, 0.31, 0.023, 0.018, 0xffc164);
       box(x, y + h * 0.26, 0.54, 0.27, 0.05, 0.015, 0xffc164);
@@ -164,10 +254,16 @@ function exhibit(index) {
     for (let i = 0; i < 8; i++) {
       const y = (i - 3.5) * 0.33;
       box(0, y, 0.2, 3.8, 0.055, 0.05, 0xffb347);
-      box(0, y, 0.35, 2.25, 0.13, 0.16, cream);
-      for (const x of [-1.77, 1.77]) mesh(new T.SphereGeometry(0.11, 12, 8), cream, x, y, 0.22);
+      box(0, y, 0.35, 2.25, 0.13, 0.16, 0xc4c2b9);
+      for (const side of [-1, 1]) {
+        box(side * 1.07, y, 0.26, 0.18, 0.19, 0.17, 0xc4c2b9);
+        mesh(new T.TorusGeometry(0.098, 0.022, 6, 18), 0xffb347, side * 1.47, y, 0.14);
+      }
+      for (const x of [-1.77, 1.77]) mesh(new T.SphereGeometry(0.11, 12, 8), 0xc4c2b9, x, y, 0.22);
     }
     box(0, 0, 0.54, 1.8, 2.68, 0.36, ink, 0.15);
+    mesh(new T.CylinderGeometry(0.085, 0.085, 0.015, 24), 0xc4c2b9, -0.63, 1.06, 0.725).rotation.x =
+      Math.PI / 2;
     for (const x of [-1.8, 1.8])
       for (const y of [-1.56, 1.56])
         mesh(new T.TorusGeometry(0.105, 0.037, 8, 24), 0xffb347, x, y, 0.13);
@@ -178,6 +274,7 @@ function exhibit(index) {
       0xff7828,
     );
   }
+  if (index) batch(group, index);
   // Store rest poses so inspection and reverse scrolling never accumulate drift.
   for (const part of group.children) part.userData.rest = part.position.clone();
   return group;
@@ -188,7 +285,7 @@ export function studio(canvas) {
     canvas,
     alpha: true,
     antialias: true,
-    preserveDrawingBuffer: true,
+    preserveDrawingBuffer: false,
   });
   renderer.shadowMap.enabled = true;
   renderer.shadowMap.type = T.PCFSoftShadowMap;
@@ -198,7 +295,9 @@ export function studio(canvas) {
   const key = new T.DirectionalLight(0xfff0d9, 2.35);
   key.position.set(-4, 7, 5);
   key.castShadow = true;
-  const shadowSize = innerWidth < 700 ? 512 : 1024;
+  const shadowSize = innerWidth < 700 ? 512 : 768;
+  Object.assign(key.shadow.camera, { left: -3.4, right: 3.4, top: 3.4, bottom: -3.4 });
+  key.shadow.camera.updateProjectionMatrix();
   key.shadow.mapSize.set(shadowSize, shadowSize);
   key.shadow.normalBias = 0.017;
   const fill = new T.DirectionalLight(0xffe1ff, 1.7);
@@ -222,32 +321,37 @@ export function studio(canvas) {
           `
         vec3 ray=reflect(-normalize(vViewPosition),normal);
         float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
-        float topStrip=smoothstep(.83,.98,ray.y);
+        float topStrip=smoothstep(.85,.98,ray.y);
         float sideStrip=1.-smoothstep(.04,.12+.24*roughnessFactor,abs(ray.x+.72));
         vec3 ceiling=mix(vec3(1.,.91,.76),vec3(.55,.7,1.),evening);
         vec3 glint=ceiling*topStrip+vec3(1.,.76,.44)*sideStrip;
-        outgoingLight+=glint*(.018+edge*.1+metalnessFactor*.48)*(1.+evening*.45);
+        float windowBand=smoothstep(.62,.92,ray.z)*(1.-smoothstep(.06,.09+.17*roughnessFactor,abs(ray.y-.38)));
+        vec3 reflection=glint+windowBand*ceiling*.85;
+        outgoingLight+=reflection*(.014+edge*.105+metalnessFactor*.63)*(1.+evening*.45);
+        outgoingLight+=edge*(1.-metalnessFactor)*diffuseColor.rgb*.16;
         #include <opaque_fragment>`,
         );
     };
   }
   const pivot = new T.Group();
+  const neutral = new T.Quaternion().setFromEuler(new T.Euler(0.16, 0.32, 0)).invert();
+  const rotation = new T.Quaternion();
+  let shelfPose;
   world.add(pivot);
   let current, object;
-  function clear() {
-    if (!object) return;
-    pivot.remove(object);
-    object.children.forEach((m) => {
-      m.geometry.dispose();
-      m.material.dispose();
-    });
-  }
+  const cache = new Map();
+  const gold = new T.Color(0xffd49f),
+    cool = new T.Color(0xbad7ff);
   return {
     draw(index, x, y, size, inspection = 0, night = 0) {
       if (index !== current) {
-        clear();
-        object = exhibit(index);
-        object.children.forEach(reflect);
+        if (object) pivot.remove(object);
+        if (!cache.has(index)) {
+          const model = exhibit(index);
+          model.children.forEach(reflect);
+          cache.set(index, model);
+        }
+        object = cache.get(index);
         pivot.add(object);
         current = index;
       }
@@ -272,17 +376,36 @@ export function studio(canvas) {
         pivot.rotation.y += t * (index === 1 ? 0.55 : -1.03);
       }
       camera.position.z = 10 + t * 1.42;
-      key.position.x = -4 + Math.sin(x) * 2 + t * 2;
+      // The shelf and its lamp rotate together. Only the sliding book changes occlusion.
+      renderer.shadowMap.autoUpdate = index !== 2;
+      key.shadow.camera.up.set(0, 1, 0);
+      if (index === 2) {
+        rotation.copy(pivot.quaternion).multiply(neutral);
+        key.position.set(-4, 7, 5).applyQuaternion(rotation);
+        key.shadow.camera.up.applyQuaternion(rotation);
+        key.updateMatrixWorld();
+        key.shadow.updateMatrices(key);
+        renderer.shadowMap.needsUpdate = shelfPose !== t;
+        shelfPose = t;
+      } else {
+        key.position.set(-4 + Math.sin(x) * 2 + t * 2, 7, 5);
+        shelfPose = undefined;
+      }
       evening.value = night;
       key.intensity = 2.35 + night * 0.45;
-      key.color.set(0xfff0d9).lerp(new T.Color(0xffd49f), night);
-      fill.color.set(0xffe1ff).lerp(new T.Color(0xbad7ff), night);
+      key.color.set(0xfff0d9).lerp(gold, night);
+      fill.color.set(0xffe1ff).lerp(cool, night);
       fill.intensity = 1.7 + night * 1.5;
       bounce.intensity = 1.38 - night * 0.75;
       renderer.render(world, camera);
     },
     dispose() {
-      clear();
+      for (const model of cache.values())
+        for (const m of model.children) {
+          m.geometry.dispose();
+          m.material.dispose();
+        }
+      cache.clear();
       key.shadow.dispose();
       renderer.dispose();
     },

@@ -883,3 +883,13 @@ body #nav .mobile-link {
     font-size: 0.86rem;
   }
 }
+
+.gate .model:not(:has(canvas)) {
+  rotate: var(--turn, 0deg);
+}
+.model:has(canvas) {
+  filter: none;
+}
+.model canvas {
+  will-change: transform;
+}

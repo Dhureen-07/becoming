@@ -52,7 +52,7 @@
     unavailable,
     activeModel = -1,
     angle = 0,
-    lastDraw = 0;
+    targetAngle = 0;
   const canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
   function retire() {
@@ -70,23 +70,25 @@
       if (renderer) retire();
       return;
     }
-    if (!renderer) return;
-    if (!models[index]) return;
+    if (!renderer || !models[index]) return;
     if (activeModel !== index) {
-      lastDraw = 0;
       activeModel = index;
       models[index].append(canvas);
     }
     const moving =
-      Math.abs(position - goal) + Math.abs(x - pointerX) + Math.abs(y - pointerY) > 0.01 ||
-      inspection[index] !== targets[index];
+      frame &&
+      (position !== goal ||
+        x !== pointerX ||
+        y !== pointerY ||
+        angle !== targetAngle ||
+        dusk !== desired ||
+        inspection[index] !== targets[index]);
     const size = Math.min(
-      moving ? (innerWidth < 700 ? 350 : 570) : Infinity,
+      moving ? (innerWidth < 700 ? 350 : index === 2 ? 400 : 540) : Infinity,
       innerWidth < 700 ? 460 : 820,
       Math.ceil(models[index].offsetWidth * Math.min(1.4, devicePixelRatio)),
     );
-    if (performance.now() - lastDraw < 14 && moving && canvas.width === size) return;
-    lastDraw = performance.now();
+
     renderer.draw(
       index,
       (index === 0 ? angle : 0) + x * 0.76 + (position - index) * 0.42,
@@ -102,7 +104,7 @@
     loading = true;
     try {
       if (
-        !canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true })
+        !canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: false })
       ) {
         unavailable = true;
         return;
@@ -122,8 +124,8 @@
     model.onclick = () => {
       if (i) scenes[i - 1].querySelector('.legend button').click();
       else {
-        angle += 0.62;
-        model.style.rotate = angle + 'rad';
+        targetAngle += 0.62;
+        model.style.setProperty('--turn', targetAngle + 'rad');
         activate();
         schedule();
       }
@@ -131,7 +133,10 @@
     model.onpointerenter = activate;
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden) retire();
+    if (document.hidden) {
+      retire();
+      lastTime = 0;
+    }
   });
   enabled.addEventListener('change', retire);
   const stops = ['kaaval', 'library', 'lic'];
@@ -191,13 +196,15 @@
     },
     { passive: true },
   );
+  let paintedPosition = -1;
   function render() {
+    paintedPosition = position;
     // The aperture follows the niche as it moves to centre.
     const enterDepth = clamp(position);
     const approach = ease(enterDepth);
     const zoom = 1 + approach * approach * 2.85;
-    const cameraX = (width / 2 - axis) * approach + x * width * 0.009;
-    const cameraY = (height / 2 - horizon) * approach + y * height * 0.006;
+    const cameraX = (width / 2 - axis) * approach;
+    const cameraY = (height / 2 - horizon) * approach;
     const opening = position > 0.27;
     mast.inert = position > 0.34;
     gate.inert = position > 0.34;
@@ -221,7 +228,7 @@
     tracks.hidden = position < 0.8;
     document.body.classList.toggle('in-tour', !tracks.hidden && scrollY < length + height * 0.55);
     const activeIndex = Math.min(3, Math.floor(position + 0.4));
-    stage.style.setProperty('--sun', 58 + x * 32 + '%');
+    stage.style.setProperty('--sun', 58 + approach * 10 + '%');
     paint(activeIndex);
     cuts.forEach((cut, i) => cut.setAttribute('aria-pressed', activeIndex === i + 1));
     gallery.style.visibility = opening ? '' : 'hidden';
@@ -260,7 +267,11 @@
     });
   }
   function update(t) {
-    const blend = 1 - Math.exp(-Math.min(66, t - lastTime) / 76);
+    const dt = lastTime ? Math.min(40, t - lastTime) : 16;
+    const blend = 1 - Math.exp(-dt / 70);
+    const previous = position;
+    angle += (targetAngle - angle) * (1 - Math.exp(-dt / 124));
+    if (Math.abs(angle - targetAngle) < 0.0005) angle = targetAngle;
     lastTime = t;
     position += (goal - position) * blend;
     x += (pointerX - x) * blend;
@@ -272,6 +283,7 @@
     dusk += (desired - dusk) * blend;
     if (Math.abs(dusk - desired) < 0.002) dusk = desired;
     const done =
+      angle === targetAngle &&
       dusk === desired &&
       inspection.every((v, i) => v === targets[i]) &&
       Math.abs(goal - position) + Math.abs(x - pointerX) + Math.abs(y - pointerY) < 0.0005;
@@ -280,7 +292,17 @@
       x = pointerX;
       y = pointerY;
     }
-    render();
+    // Pointer-only frames update the light and mesh without repainting the entire gallery.
+    if (
+      renderer &&
+      paintedPosition === position &&
+      previous === position &&
+      goal === position &&
+      activeModel >= 0
+    )
+      paint(activeModel);
+    else render();
+    if (done) lastTime = 0;
     if (done && focusTarget && Math.abs(position - focusTarget - 0.24) < 0.02) {
       scenes[focusTarget - 1].querySelector('button').focus({ preventScroll: true });
       focusTarget = 0;

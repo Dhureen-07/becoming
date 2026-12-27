@@ -1,8 +1,12 @@
 # Change history
 
+[Latest motion and Featured review](MOTION_REVIEW.md) · 12 zoomable previews, Datathon first, 37/42 scoped checks and a 93.69/100 mixed estimate. Production remains unchanged.
+
+## Previous Atelier review
+
 ## 27 December 2026 · Ivory and Obsidian
 
-[Current Atelier review](ATELIER.md) adds persisted dual lighting, shader reflections, a spatial credential wall with list and zoom, subject filters, learning connections, contextual suggestions and keyboard search. No hosted publication.
+[Earlier Atelier review](ATELIER.md) adds persisted dual lighting, shader reflections, a spatial credential wall with list and zoom, subject filters, learning connections, contextual suggestions and keyboard search. No hosted publication.
 
 
 ## 27 December 2026 · Gallery review

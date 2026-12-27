@@ -28,7 +28,8 @@ for (let i = 0; i < 3; i++) {
   assert.ok(existsSync('dist/assets/knot' + i + '.webp'));
   for (let f = 1; f <= 35; f++) assert.ok(existsSync('dist/assets/turn/' + i + '-' + f + '.webp'));
 }
-for (let id = 51; id <= 59; id++) assert.ok(existsSync('dist/assets/credentials/' + id + '.jpg'));
+for (const id of [51,52,53,54,55,56,57,58,59,63,64,65])
+  assert.ok(existsSync('dist/assets/credentials/' + id + '.jpg'));
 assert.ok(js.includes('The Living Library'));
 for (const name of ['thread-phone','thread0','thread1','thread2','thread3'])
   assert.ok(existsSync('dist/assets/'+name+'.webp'));

@@ -132,7 +132,7 @@ try {
       assert.equal(await p.locator('.item').count(), 12);
       for (let i = 0; i < 12; i++) {
         await click('.item', i);
-        if (i < 9) await at('dialog img').evaluate((img) => img.decode());
+        await at('dialog img').evaluate((img) => img.decode());
         await escape();
       }
       await at('#kind').selectOption('Participation');

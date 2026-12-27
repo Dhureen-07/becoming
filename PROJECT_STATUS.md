@@ -1,6 +1,10 @@
 # Project status · 27 December 2026
 
-[Current Atelier review](ATELIER.md) · 93.02/100 mixed assessment. Local review only. The earlier 92 checks are a separate release scope.
+[Latest motion and Featured review](MOTION_REVIEW.md) · 12 zoomable previews, Datathon first, 37/42 scoped checks and a 93.69/100 mixed estimate. Production remains unchanged.
+
+## Previous Atelier review
+
+[Earlier Atelier review](ATELIER.md) · 93.02/100 mixed assessment. Local review only. The earlier 92 checks are a separate release scope.
 
 ## Acceptance checks for this iteration
 

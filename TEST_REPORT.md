@@ -1,6 +1,10 @@
 # Atelier tests
 
-[Current Atelier review](ATELIER.md)
+[Latest motion and Featured review](MOTION_REVIEW.md) · 12 zoomable previews, Datathon first, 37/42 scoped checks and a 93.69/100 mixed estimate. Production remains unchanged.
+
+## Previous Atelier review
+
+[Earlier Atelier review](ATELIER.md)
 
 ## Verification
 
