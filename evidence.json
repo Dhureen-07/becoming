@@ -1,0 +1,136 @@
+[
+  {
+    "id": "work-0",
+    "name": "KAAVAL",
+    "role": "Dhureen worked on the AI workflow for handwriting recognition, Kannada–English translation, retrieval and FIR drafting. The result is a draft for human review.",
+    "text": "Public safety prototype · A multilingual workflow for turning handwritten reports into searchable text and draft documents. · Dhureen worked on the AI workflow for handwriting recognition, Kannada–English translation, retrieval and FIR drafting. The result is a draft for human review. · Applied AI · TrOCR · NLLB-200 · Python · Next.js · RAG"
+  },
+  {
+    "id": "work-1",
+    "name": "The Living Library",
+    "role": "Dhureen designed and built the room, camera controls and book interactions. The browser draws the room in WebGL and offers a reduced-motion entry. The shelves are simulated and independent of the official NIE catalogue.",
+    "text": "Independent project · A browser-based study space where readers can move through shelves and inspect books. · Dhureen designed and built the room, camera controls and book interactions. The browser draws the room in WebGL and offers a reduced-motion entry. The shelves are simulated and independent of the official NIE catalogue. · Spatial web · WebGL · JavaScript · Spatial navigation"
+  },
+  {
+    "id": "work-2",
+    "name": "BatchUp",
+    "role": "Dhureen built the app and its navigation across study, career and prototype screens. Dhureen explored Gemini integration in the AI Studio project. It is a prototype with illustrative content.",
+    "text": "Independent prototype · A student platform prototype bringing study planning, notes and mentorship into one place. · Dhureen built the app and its navigation across study, career and prototype screens. Dhureen explored Gemini integration in the AI Studio project. It is a prototype with illustrative content. · Student software · React · TypeScript · Gemini"
+  },
+  {
+    "id": "work-3",
+    "name": "Agri Drone",
+    "role": "Dhureen collaborated on the agricultural drone concept. The repository covers the application side, including an AI Studio interface for mission control. Flight hardware and field performance are outside this demonstration.",
+    "text": "Team concept · An agricultural dashboard concept for drone missions and crop analytics. · Dhureen collaborated on the agricultural drone concept. The repository covers the application side, including an AI Studio interface for mission control. Flight hardware and field performance are outside this demonstration. · Agriculture · AI Studio · Node.js · Gemini"
+  },
+  {
+    "id": "work-4",
+    "name": "LIC Experiments",
+    "role": "Dhureen designed and simulated a TSMC 180 nm CMOS stage. Dhureen used DC analysis to examine bias, transient analysis to compare input and output, and an AC sweep to study frequency response.",
+    "text": "Independent simulation · A common-source amplifier studied under a 0.4 mW power constraint. · Dhureen designed and simulated a TSMC 180 nm CMOS stage. Dhureen used DC analysis to examine bias, transient analysis to compare input and output, and an AC sweep to study frequency response. · Electronics · LTspice · CMOS · Analog simulation"
+  },
+  {
+    "id": "work-5",
+    "name": "ML Best Repos",
+    "role": "Dhureen organised existing projects by learning area, from scikit-learn to PyTorch and transformer libraries. Dhureen’s contribution is curation. The libraries belong to their respective authors.",
+    "text": "Independent collection · A curated path through open-source machine learning tools. · Dhureen organised existing projects by learning area, from scikit-learn to PyTorch and transformer libraries. Dhureen’s contribution is curation. The libraries belong to their respective authors. · ML resources · Machine learning · Deep learning · Transformers"
+  },
+  {
+    "id": "work-6",
+    "name": "BatchUp Glassflow",
+    "role": "Dhureen developed the interface and route structure, using separate views for notes, mentors, careers and prototyping. This version is kept private.",
+    "text": "Independent interface study · An exploration of transitions and navigation across a student platform. · Dhureen developed the interface and route structure, using separate views for notes, mentors, careers and prototyping. This version is kept private. · Interface design · React · TypeScript · React Router"
+  },
+  {
+    "id": "work-7",
+    "name": "Carvel",
+    "role": "Dhureen contributed to frontend development, managed database work and helped with selected machine learning components. The broader system was a team effort.",
+    "text": "Team contribution · A collaborative build spanning the user interface, database and machine learning. · Dhureen contributed to frontend development, managed database work and helped with selected machine learning components. The broader system was a team effort. · Team software · Frontend · Databases · Machine learning"
+  },
+  {
+    "id": "work-8",
+    "name": "Solar monitoring",
+    "role": "Dhureen designed a prototype concept using an ESP32, INA219 voltage and current sensing, and a DS18B20 temperature sensor. The design focuses on data collection. Predictive maintenance remains a future goal.",
+    "text": "Parivarthan 2026 · Team BLADE · A low-cost sensing concept for rural solar installations. · Dhureen designed a prototype concept using an ESP32, INA219 voltage and current sensing, and a DS18B20 temperature sensor. The design focuses on data collection. Predictive maintenance remains a future goal. · Embedded systems · ESP32 · INA219 · DS18B20 · TP4056"
+  },
+  {
+    "id": "cert-0",
+    "name": "GenAI Powered Data Analytics",
+    "text": "Tata · Forage · Virtual job simulation"
+  },
+  {
+    "id": "cert-1",
+    "name": "Introduction to Internet of Things",
+    "text": "IIT Bombay · Coursera · Online course"
+  },
+  {
+    "id": "cert-2",
+    "name": "AI Fundamentals",
+    "text": "Google · Coursera · Online course"
+  },
+  {
+    "id": "cert-3",
+    "name": "Google Prompting Essentials",
+    "text": "Google · Coursera · Online course"
+  },
+  {
+    "id": "cert-4",
+    "name": "Fundamentals of Semiconductor Characterization",
+    "text": "Arizona State University · Coursera · Online course"
+  },
+  {
+    "id": "cert-5",
+    "name": "Principles and Technologies of 5G Mobile Networks",
+    "text": "LearnQuest · Coursera · Online course"
+  },
+  {
+    "id": "cert-6",
+    "name": "SkillQuest — Generative AI Literacy",
+    "text": "Simplilearn SkillUp · Assessment"
+  },
+  {
+    "id": "cert-7",
+    "name": "Teamwork Skills",
+    "text": "University of Colorado Boulder · Coursera · Online course"
+  },
+  {
+    "id": "cert-8",
+    "name": "First Trainings Contest Webinar",
+    "text": "Internshala · Participation"
+  },
+  {
+    "id": "cert-9",
+    "name": "Claude 101",
+    "text": "Anthropic · Online course"
+  },
+  {
+    "id": "cert-10",
+    "name": "Introduction to Prompt Engineering for Generative AI",
+    "text": "LinkedIn Learning · Online course"
+  },
+  {
+    "id": "cert-11",
+    "name": "Datathon 2026",
+    "text": "Karnataka State Police · Participation"
+  },
+  {
+    "id": "leadership",
+    "name": "Community and leadership",
+    "text": "Dhureen worked on NIE IEEE Student Branch events, Anvaya NIE IUCEE media and visuals and the Deccterous NIE technical committee. He represented Internshala on campus and participated in Parivarthan with Team BLADE."
+  },
+  {
+    "id": "lab",
+    "name": "Cognitive Urban Digital Twin",
+    "text": "Research proposal. The city demonstrates hypothetical failures of power, drainage and transport with fixed rules. Geospatial analysis and coordination between software agents are proposed work."
+  },
+  {
+    "id": "about",
+    "name": "Education and interests",
+    "text": "Dhureen P studies Electronics and Communication Engineering at NIE Mysuru, class of 2028, CGPA 8.5/10. He seeks internships in applied AI and software engineering. His interests include football and music."
+  },
+  {
+    "id": "contact",
+    "name": "Contact and résumé",
+    "text": "Use the contact section for the hosted résumé, LinkedIn and GitHub links."
+  }
+]

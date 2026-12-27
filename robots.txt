@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://dhureen-p.workspace-068979.chatgpt.site/sitemap.xml
