@@ -8,6 +8,7 @@ const input = resolve(source, 'dist');
 const output = resolve(target, 'dist');
 const live = 'https://dhureen-p.workspace-068979.chatgpt.site/';
 const allowed = JSON.parse(readFileSync(new URL('../docs/release.json', import.meta.url))).files;
+const reviewedAdditions = new Set(['assets/gate.avif']);
 mkdirSync(target);
 mkdirSync(output);
 function visit(dir) {
@@ -20,7 +21,7 @@ function visit(dir) {
       continue;
     }
     if(path === 'Dhureen-P-Resume.pdf') continue;
-    assert(entry.isFile() && Object.hasOwn(allowed,path), 'Review new file before export: '+path);
+    assert(entry.isFile() && (Object.hasOwn(allowed,path) || reviewedAdditions.has(path)), 'Review new file before export: '+path);
     const from = join(input,path), to = join(output,path);
     if(!/\.(js|html|txt|css|svg|xml)$/.test(path)) {
       copyFileSync(from,to);

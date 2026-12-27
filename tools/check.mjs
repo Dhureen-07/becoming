@@ -30,8 +30,13 @@ for (let i = 0; i < 3; i++) {
 }
 for (let id = 51; id <= 59; id++) assert.ok(existsSync('dist/assets/credentials/' + id + '.jpg'));
 assert.ok(js.includes('The Living Library'));
+assert.ok(page.includes('srcset="assets/gate.avif"'));
+assert.ok(page.includes('id="network"') && page.includes('id="kind"'));
+for (const file of ['app.js','index.html','exhibit.js','style.css','form.js']) {
+  assert.doesNotMatch(readFileSync('dist/'+file,'utf8'), /mailto:|PRIVATE KEY|Dhureen-P-Resume\.pdf|github_pat_|ghp_[a-z0-9]{20,}/i);
+}
 for (const n of readdirSync('dist', { recursive: true }))
-  assert.doesNotMatch(n.replaceAll('\\','/'), /(^|\/)(\.env|\.git|proof|test\.html|axe\.min\.js)/);
+  assert.doesNotMatch(n.replaceAll('\\','/'), /\.pdf$|(^|\/)(\.env|\.git|proof|test\.html|axe\.min\.js)/);
 console.log(
   'PASS  Script syntax, local links, anchors, name, credentials, rotation assets and deployment hygiene.',
 );

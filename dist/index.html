@@ -23,7 +23,7 @@
     />
     <meta property="og:url" content="https://dhureen-p.workspace-068979.chatgpt.site/" />
     <link rel="preload" href="assets/archivo.woff2" as="font" type="font/woff2" crossorigin />
-    <link rel="preload" href="assets/gate.webp" as="image" fetchpriority="high" />
+    <link rel="preload" href="assets/gate.avif" type="image/avif" as="image" fetchpriority="high" />
     <link rel="stylesheet" href="style.css" />
     <script type="application/ld+json">
       {
@@ -42,12 +42,13 @@
   <body>
     <a class="skip" href="#work">Skip to projects</a>
     <header>
-      <a href="#home" aria-label="DHUREEN P home" class="mark"
+      <a href="#home" aria-label="DP Becoming · Dhureen P home" class="mark"
         ><img src="assets/dp.svg" width="73" height="42" alt="DP" /><span>Becoming</span></a
       >
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a><a href="#work">Work</a
-        ><a href="#skills">Skills</a><a href="#about">About</a><a href="#contact">Contact</a>
+        ><a href="#lab">Lab</a><a href="#skills">Skills</a><a class="mobile-link" href="#archive">Archive</a><a href="#about">About</a><a href="#contact">Contact</a>
+        <button class="mobile-link" data-recruit>Recruiter view</button>
       </nav>
       <button class="recruit glass" data-recruit>
         <svg viewBox="0 0 24 24">
@@ -64,13 +65,18 @@
         <div class="stage">
           <div class="vista">
             <div class="gate" aria-hidden="true">
-              <img src="assets/gate.webp" width="1672" height="941" alt="" fetchpriority="high" />
+              <picture>
+                <source srcset="assets/gate.avif" type="image/avif" />
+                <img src="assets/gate.webp" width="1672" height="941" alt="" fetchpriority="high" />
+              </picture>
               <div class="edge"></div>
               <div class="corona"></div>
+              <canvas id="iris"></canvas>
             </div>
+            <div class="inscription"><span>Building what’s next.</span><span>An engineer in evolution.</span></div>
             <div class="mast">
               <h1>DHUREEN P</h1>
-              <p>Applied AI <i></i> Software <i></i> Electronics</p>
+              <p>AI <i></i> Software <i></i> Engineering</p>
             </div>
           </div>
           <div class="exhibition" id="highlights" aria-label="Featured work">
@@ -164,26 +170,29 @@
       <section id="lab" class="pad night">
         <div>
           <div class="eyebrow">Intelligence lab &nbsp; / &nbsp; Research proposal</div>
-          <h2>Urban digital twin</h2>
+          <h2>Cognitive urban digital twin</h2>
           <p>
             What happens to a city when one system fails? My proposal explores how power, water and
             transport depend on one another.
           </p>
           <p class="note">
-            Try a disruption in this illustrative model. It uses hypothetical connections and no live
-            city data.
+            The proposal uses geospatial data and cooperating software agents to study cascading failures.
+            This illustration uses fixed rules, with no live data or validated forecasts.
           </p>
           <div id="switches">
             <button aria-pressed="true">Normal</button><button aria-pressed="false">Power loss</button
             ><button aria-pressed="false">Flooding</button>
           </div>
+          <label class="backup"><input type="checkbox" id="backup"> Add backup power to the pump</label>
           <p id="scenario" aria-live="polite"></p>
         </div>
-        <div
-          id="city"
-          role="img"
-          aria-label="Isometric city with roads, a pumping station and a power supply"
-        ></div>
+        <div class="district">
+          <div id="city" role="img" aria-label="Illustrative district"></div>
+          <div id="network" role="group" aria-label="Inspect infrastructure dependencies">
+            <button>Grid</button><button>Pump</button><button>Road</button>
+          </div>
+          <p id="dependency" aria-live="polite"></p>
+        </div>
       </section>
       <section class="study pad" id="study">
         <div>
@@ -236,13 +245,17 @@
       <section class="pad" id="archive">
         <div class="eyebrow">Learning archive</div>
         <h2>Credentials</h2>
+        <label class="filter">Filter credentials
+          <select id="kind"><option value="">All records</option></select>
+        </label>
         <div id="certs"></div>
-        <button class="pill light" id="more" aria-expanded="false">Show all 9 credentials</button>
+        <button class="pill light" id="more" aria-expanded="false">Show all 12 credentials</button>
       </section>
       <section class="pad night" id="about">
         <div>
           <div class="eyebrow">Becoming &nbsp; / &nbsp; Mysuru, India</div>
-          <h2>About me</h2>
+          <h2>Off the bench</h2>
+          <div class="field" aria-hidden="true"></div>
         </div>
         <div>
           <p class="bio">
@@ -269,12 +282,12 @@
             <summary>Community &amp; leadership</summary>
             <p>
               I’ve worked on events with the NIE IEEE Student Branch, media and visuals with Anvaya NIE
-              IUCEE, and the technical committee at Deccterous NIE. I also took part in the Parivarthan
+              IUCEE, and the technical committee at Deccterous NIE. I represented Internshala on campus and took part in the Parivarthan
               hackathon with Team BLADE.
             </p>
           </details>
           <details>
-            <summary>Beyond engineering</summary>
+            <summary>Football &amp; music</summary>
             <p>
               I’ve captained a football team and led event volunteers. Outside the lab, I make time for
               football and music.
@@ -284,11 +297,12 @@
       </section>
     </main>
     <footer class="pad" id="contact">
+      <div class="orbit" aria-hidden="true"></div>
       <div class="eyebrow">Contact &nbsp; / &nbsp; Open to internships</div>
-      <h2>Let’s build together.</h2>
+      <h2>Building what’s next.</h2>
       <p>
-        Have a document workflow to automate, a prototype to test or a sensor to connect? I’d love to
-        hear about it.
+        I’m looking for AI and software engineering internships. I’d love to help a team automate
+        document review, connect sensors to software or test a research idea in a working prototype.
       </p>
       <a class="email" href="https://dhureen-p.workspace-068979.chatgpt.site/#contact">Contact Dhureen</a>
       <div class="end">
