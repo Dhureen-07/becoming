@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 import { deepStrictEqual, ok } from 'node:assert';
 import './check.mjs';
 const record='docs/release.json';
-const paths=readdirSync('dist',{recursive:true}).sort();
+const paths=readdirSync('dist',{recursive:true}).map(p => p.replaceAll('\\','/')).sort();
 const files={};
 for(const path of paths){
   const stat=lstatSync('dist/'+path);

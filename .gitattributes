@@ -8,3 +8,7 @@
 *.pdf binary
 *.jpg binary
 *.webp binary
+
+*.txt text eol=lf
+*.xml text eol=lf
+*.svg text eol=lf

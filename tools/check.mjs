@@ -31,7 +31,7 @@ for (let i = 0; i < 3; i++) {
 for (let id = 51; id <= 59; id++) assert.ok(existsSync('dist/assets/credentials/' + id + '.jpg'));
 assert.ok(js.includes('The Living Library'));
 for (const n of readdirSync('dist', { recursive: true }))
-  assert.doesNotMatch(n, /(^|\/)(\.env|\.git|proof|test\.html|axe\.min\.js)/);
+  assert.doesNotMatch(n.replaceAll('\\','/'), /(^|\/)(\.env|\.git|proof|test\.html|axe\.min\.js)/);
 console.log(
   'PASS  Script syntax, local links, anchors, name, credentials, rotation assets and deployment hygiene.',
 );
