@@ -8,9 +8,20 @@ I’m Dhureen P, a third-year Electronics and Communication Engineering student 
 
 **Here to evaluate my work?** [Recruiter view](https://dhureen-p.workspace-068979.chatgpt.site/#recruiter) opens a short technical profile with three case studies, education, contact options and a one-page résumé. Each project explains what I contributed and how far the work progressed.
 
+## Review build
+
+Run `node tools/check.mjs` and `node tools/preview.mjs`, then open [the local review](http://127.0.0.1:8197/). Chrome users can run the optional regression suite in a second terminal with Node 24.
+
+```sh
+npm install --prefix .qa --no-save playwright-core@1.66.1 @axe-core/playwright@4.14.1 lighthouse@13.9.1
+node tools/smoke.mjs
+```
+
+The [review record](docs/REVIEW.md) covers the changes, automated tests and unresolved checks. The links above open the existing production version.
+
 ## Codex handoff
 
-Start on **main** with [agent instructions](AGENTS.md) and the [verified baseline](PROJECT_STATUS.md). The deployable source is in [dist](dist/). Run `node tools/release.mjs` before editing to compare all 136 public runtime files with the recovered publication.
+Start on **main** with [agent instructions](AGENTS.md) and the [verified baseline](PROJECT_STATUS.md). The deployable source is in [dist](dist/). Use the publication verifier on the unchanged baseline at 4ac7038. Runtime differences are expected on this branch.
 
 | Read | Purpose |
 | --- | --- |
@@ -58,8 +69,8 @@ The **Cognitive Urban Digital Twin** is presented separately as a research propo
 | [Project index](https://dhureen-p.workspace-068979.chatgpt.site/#work) | Open a case study, then select **Explored** | A resettable, device-local record of the projects you have read |
 | [Urban digital twin](https://dhureen-p.workspace-068979.chatgpt.site/#lab) | Switch between normal operation, power loss and flooding | How a dependency between power and drainage can affect transport |
 | [Material study](https://dhureen-p.workspace-068979.chatgpt.site/#study) | Rotate the knot and compare Ember, Cobalt and Citrine | How curvature, reflections and an inlay affect perceived depth |
-| [Skills](https://dhureen-p.workspace-068979.chatgpt.site/#skills) | Pick one of five disciplines | The projects and courses behind each skill |
-| [Credentials](https://dhureen-p.workspace-068979.chatgpt.site/#archive) | Expand the archive and inspect a record | Nine course, simulation and participation records with issuer context and verification where available |
+| [Skills](https://dhureen-p.workspace-068979.chatgpt.site/#skills) | Pick one of six disciplines | The projects and courses behind each skill |
+| [Credentials](https://dhureen-p.workspace-068979.chatgpt.site/#archive) | Expand the archive and inspect a record | Twelve course, simulation, assessment and participation records with issuer context and verification where available |
 | [About](https://dhureen-p.workspace-068979.chatgpt.site/#about) | Expand education, leadership or interests | My ECE background and community work in Mysuru |
 
 ## Running the source
@@ -116,7 +127,7 @@ On phones up to 600 CSS pixels wide, in reduced-motion or data-saving mode, and 
 - **Reduced motion** — native scrolling, static chapter layouts and manual sculpture controls remain available.
 - **Sound** — off by default. The waveform control starts a locally synthesised ambient chord.
 - **Progress** — only visited project indices are stored under `dp.explored.v1` in local storage. Reset them in the discovery log. Storage failures leave the page usable.
-- **Contact and résumé** — the public source directs visitors to the live site for these actions. The personal PDF and direct email address stay out of this repository.
+- **Contact and résumé** — the public source directs visitors to the live site for these actions. Only the served dist directory belongs in the deployment.
 
 ## Publishing and version history
 

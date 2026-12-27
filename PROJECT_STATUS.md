@@ -1,5 +1,9 @@
 # Project status · 27 December 2026
 
+## Review candidate
+
+See [verification and release notes](docs/REVIEW.md). The candidate has 137 runtime files, nine projects, six evidence areas and twelve credentials. The published manifest remains at version 3. No new publication or synchronization has run as part of this work.
+
 ## Recovered baseline
 
 - [Production](https://dhureen-p.workspace-068979.chatgpt.site/) reported a successful publication of Site version 3. Source revision `84cf2fc9a5015a9f68340287af528c71cbbda77b` matched the original hosting checkout. This is a hosting revision. GitHub has independent history.
@@ -15,4 +19,4 @@ The daily synchronization task is configured. Its first real production transfer
 
 ## Continue in Codex
 
-Select Dhureen-07/becoming, branch main. Read AGENTS.md. Validate the baseline before making changes. The current site includes nine projects, nine credential previews, five evidence areas, the city proposal, three sculpture finishes and a keyboard-accessible recruiter shortcut. Confirm project relationships and leadership dates before changing claims.
+Select Dhureen-07/becoming, branch main. Read AGENTS.md. Validate the baseline before making changes. The recovered version includes nine projects, nine credential previews, five evidence areas, the city proposal, three sculpture finishes and a keyboard-accessible recruiter shortcut. Confirm project relationships and leadership dates before changing claims.

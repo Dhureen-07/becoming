@@ -40,3 +40,9 @@ The stage is sticky for four viewport lengths. The portal centre is 49.65% acros
 | [Awwwards](https://www.awwwards.com/) and [CSS Design Awards](https://www.cssdesignawards.com/) | Compare craft, usability and performance. |
 
 These links are references supplied for the project. Keep compositions and assets original.
+
+## Review branch
+
+The aperture is an array of 108 projected brass vanes. The camera and pointer change their depth and angle. Keep the silhouette unobstructed and the rim clear of the name and scroll cue. The name uses Archivo at weight 690 with a warm ivory highlight. Manrope remains the reading face. The chapter diagrams carry the same line motif into the case previews, personal interests and one orbit per visited project. The original WebGL study and its offline turns remain paired.
+
+All seven Aura entries were reachable, with some previews limited to opening frames or loading screens. ITom, Lusion and Active Theory could only be inspected partially. Bruno Simon, Awwwards and CSS Design Awards offered additional examples of orientation cues, optional interaction and typographic hierarchy. No reference assets were imported.
