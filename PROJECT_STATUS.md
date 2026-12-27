@@ -1,5 +1,24 @@
 # Project status · 27 December 2026
 
+[Current Atelier review](ATELIER.md) · 93.02/100 mixed assessment. Local review only. The earlier 92 checks are a separate release scope.
+
+## Acceptance checks for this iteration
+
+The priority percentages allocate effort. Counts below give equal credit to each listed check, with outstanding checks counted in the denominator. They assess the new scope independently of the prior 92-check release matrix.
+
+|Area|Passed|Completion|Evidence and next gate|
+|---|---:|---:|---|
+|Credential gallery|8/9|89%|Wall, subject, type, empty reset, list, zoom, related case return, text-only fallback. Independent issuer URL validation pending.|
+|Lighting|6/7|86%|Ivory, Obsidian, live OS change, persistence, scene state and themed surfaces. Verify cold start on real devices.|
+|Motion|4/5|80%|Opening, native forward and reverse, pointer response, reduced motion. Sustained 60 FPS pending.|
+|3D|4/5|80%|Theme illumination, reflective shader, three inspections, fallback images. Physical GPU profiling pending.|
+|Discovery and navigation|5/6|83%|Keyboard search, click search, project route, credential route and recruiter path. Full assistive technology traversal pending.|
+|Ask BECOMING|4/5|80%|Fixture set, source navigation, themed panel, mock recovery. Live model evaluation blocked.|
+|Verification|4/5|80%|Viewport suite, Axe samples, Lighthouse and export. Physical devices pending.|
+
+**35/42 scoped checks, 83.3%.** This does not imply production readiness. The prior release gates still apply.
+
+
 ## Gallery review · review/tactile-studio
 
 [Full quality report](QUALITY_REPORT.md) · [Tests](TEST_REPORT.md) · [Known issues](FAILURE_ANALYSIS.md) · [Model setup](AI_ARCHITECTURE.md). No release.

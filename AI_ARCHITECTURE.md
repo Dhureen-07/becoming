@@ -1,5 +1,8 @@
 # Ask BECOMING architecture and configuration
 
+The Atelier browser UI offers chapter-based suggestions and opens credential inspection directly, preserving active filters. The same public corpus, model configuration and privacy boundary apply.
+
+
 The static site loads 25 public records from dist/evidence.json. Regenerate with `node tools/evidence.mjs` and review the diff after changing approved content. Project and credential IDs follow app.js ordering. The remaining records cover the city proposal, education, community and hosted contact routes. No résumé, raw credential, private hosting configuration or chat transcript belongs in this index.
 
 The browser and Node use the same retrieval function. It normalizes accents, favors named entities, uses topic and previous-source hints, and checks terms at word boundaries. Local mode shows matching records and six editorial explanations. Concepts point to related projects, not independent scientific citations. A follow-up carries only the previous source ID. Clear conversation removes visible turns, input and previous ID and cancels the browser request. No history is written to browser storage.

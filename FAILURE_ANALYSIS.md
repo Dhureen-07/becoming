@@ -1,3 +1,20 @@
+# Atelier review
+
+## Failures and limitations
+
+|Area|Problem and cause|Change and retest|Still open|
+|---|---|---|---|
+|Theme · high|The second and third scene rules overrode the new palette. A legacy study overlay made text disappear.|Scoped gallery backgrounds and replaced the pale overlay. Inspected both directions and added dark computed-style assertions.|Real display and forced-color testing.|
+|Accessibility · medium|The new lighting selector was outside a named landmark.|Grouped the controls in a labeled region. Axe rerun passed.|Manual screen-reader traversal.|
+|Navigation · medium|The controls touched the logo at tablet width and the assistant covered a desktop caption.|Adjusted tablet spacing and moved the wide-screen reading action into the header. Ten-width bounding-box scan and screenshots repeated.|Browser zoom and device chrome.|
+|QA harness · low|First tests retried hidden suggestions after reopening a retained conversation, read OS changes too soon and used a page without the isolated context Axe needs.|Retained the conversation, waited for the media event and created explicit browser contexts. Reruns passed.|Tests use Chromium.|
+|Rendering · medium|Glass and panel depth are approximations. Shader strips represent long lamps, and mobile rendering is capped.|Retained idle suspension, regenerated compressed posters and measured interactive drawing.|No ray-traced refraction, volumetric room, guaranteed frame rate or literal 8K assets.|
+|Release · high|Live assistant and private hosted actions require separate infrastructure. Main has previously identified document uploads.|Reviewed public export and retained the isolated branch. Production unchanged.|Resolve main privacy, test live routes, review browser and device evidence and obtain explicit approval.|
+
+The dark gallery now has strong focal contrast. Repetition of the arched niche remains conspicuous across the three tour stops. The most useful next improvement is hardware profiling and a real-device reading test at large text sizes. Preserve the static directory and recruiter shortcut. See [deployment and rollback](DEPLOYMENT.md).
+
+---
+
 # Failure and improvement register
 
 |Area / severity|Observation and cause|Proposed and applied correction|Retest and remaining issue|

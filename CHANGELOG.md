@@ -1,5 +1,10 @@
 # Change history
 
+## 27 December 2026 · Ivory and Obsidian
+
+[Current Atelier review](ATELIER.md) adds persisted dual lighting, shader reflections, a spatial credential wall with list and zoom, subject filters, learning connections, contextual suggestions and keyboard search. No hosted publication.
+
+
 ## 27 December 2026 · Gallery review
 
 Added recessed displays, three reversible inspection poses, grain and foil shading, moving-resolution limits and mobile reading controls. Shared retrieval across browser and Node, added public leadership evidence and tested 70 questions. See [the report](QUALITY_REPORT.md). Production unchanged.

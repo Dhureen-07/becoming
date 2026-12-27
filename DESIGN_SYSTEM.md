@@ -1,5 +1,10 @@
 # Art direction and interaction
 
+## Current review · Ivory and Obsidian
+
+Load dist/theme.js before CSS and dist/atelier.css after paper.css. Ivory uses #faf7ef porcelain, #e6ded1 limestone and #89592e bronze. Obsidian uses #151619 graphite, #232428 smoked panels and #eac389 champagne. Use variable Bricolage for titles and Manrope for reading. Never change text or images within an issued certificate. Limit the wall to three columns and keep the phone order linear. See [Current Atelier review](ATELIER.md). Earlier rules below are historical.
+
+
 ## Gallery review overrides
 
 Use Bricolage Grotesque for display and Manrope for reading. Paper #fff6df, ink #281c23 and a warm apricot action sit on lavender, amber, mint and clay. A stitched rim identifies navigation. Frost only small surfaces. Keep captions numbered, case access separate from inspection and the key light above left. The illustrated gate and earlier dark visual rules below describe earlier versions. The active origin is now the center of the niche. Keep paper.css after style.css.

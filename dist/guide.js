@@ -58,11 +58,7 @@
         project.focus();
         project.click();
       } else if (kind === 'cert') {
-        const select = el('kind');
-        select.value = '';
-        select.onchange();
-        if (el('more').getAttribute('aria-expanded') === 'false') el('more').click();
-        document.querySelector('#certs [data-cert="' + id + '"]').click();
+        credential(+id);
       } else {
         if (row.id === 'leadership') el(row.id).open = true;
         location.hash = row.id;
@@ -103,6 +99,7 @@
     add('b', q);
     const task = (request = new AbortController());
     send.textContent = 'Stop';
+    log.setAttribute('aria-busy', 'true');
     try {
       records ??= await fetch('evidence.json', { signal: task.signal }).then((r) => r.json());
       if (!online || !retrieve(records, q, previous)) return local(q);
@@ -129,6 +126,7 @@
         add('button', 'Retry').onclick = () => ask(q);
       }
     } finally {
+      log.setAttribute('aria-busy', 'false');
       send.textContent = 'Send';
       request = null;
       input.focus();
@@ -136,6 +134,21 @@
   }
   el('ask').onclick = async () => {
     online = false;
+    const context = Array.from(document.querySelectorAll('main > section')).find(
+      (el) => el.getBoundingClientRect().bottom > innerHeight * 0.4,
+    );
+    const suggested = {
+      archive: 'Who issued Claude 101?',
+      work: 'What did Dhureen build in KAAVAL?',
+      study: 'Explain WebGL',
+      lab: 'Is the city simulation live?',
+      about: 'Tell me about leadership',
+      skills: 'Which project uses sensors?',
+      contact: 'Where is the resume?',
+    };
+    const starters = el('starters').querySelectorAll('button');
+    const topic = suggested[context?.id];
+    starters[2].textContent = topic || 'Explain retrieval';
     panel.showModal();
     input.focus();
     try {

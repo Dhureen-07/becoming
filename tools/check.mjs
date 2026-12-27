@@ -3,9 +3,9 @@ import { strict as assert } from 'node:assert';
 import { execFileSync } from 'node:child_process';
 const page = readFileSync('dist/index.html', 'utf8');
 const js = readFileSync('dist/app.js', 'utf8');
-for (const f of ['app.js', 'form.js', 'exhibit.js','guide.js','studio.js'])
+for (const f of ['app.js', 'form.js', 'exhibit.js','guide.js','retrieve.js','theme.js','studio.js'])
   execFileSync(process.execPath, ['--check', 'dist/' + f]);
-const css = readFileSync('dist/style.css','utf8')+readFileSync('dist/paper.css','utf8');
+const css = readFileSync('dist/style.css','utf8')+readFileSync('dist/paper.css','utf8')+readFileSync('dist/atelier.css','utf8');
 for (const [, path] of css.matchAll(/url\(['"]?([^'")]+)['"]?\)/g)) {
   assert.ok(existsSync('dist/' + path), path);
 }

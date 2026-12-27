@@ -8,7 +8,7 @@ const input = resolve(source, 'dist');
 const output = resolve(target, 'dist');
 const live = 'https://dhureen-p.workspace-068979.chatgpt.site/';
 const allowed = JSON.parse(readFileSync(new URL('../docs/release.json', import.meta.url))).files;
-const reviewedAdditions = new Set(['assets/gate.avif','assets/bricolage.woff2','assets/bricolage.txt','assets/three.txt','assets/fiber.webp','assets/thread-phone.webp','assets/thread0.webp','assets/thread1.webp','assets/thread2.webp','assets/thread3.webp','paper.css','studio.js','guide.js','retrieve.js','assistant.json','evidence.json']);
+const reviewedAdditions = new Set(['assets/gate.avif','assets/bricolage.woff2','assets/bricolage.txt','assets/three.txt','assets/fiber.webp','assets/thread-phone.webp','assets/thread0.webp','assets/thread1.webp','assets/thread2.webp','assets/thread3.webp','paper.css','atelier.css','theme.js','studio.js','guide.js','retrieve.js','assistant.json','evidence.json']);
 mkdirSync(target);
 mkdirSync(output);
 function visit(dir) {

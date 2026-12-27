@@ -341,6 +341,61 @@ try {
     ),
   );
 } catch {}
+// Subjects describe learning topics and related applications, not new qualifications.
+const connections = [
+  [
+    'Artificial intelligence|Machine learning',
+    5,
+    'Risk analysis and model evaluation connect to the learning resources in this collection.',
+  ],
+  [
+    'IoT|Embedded systems',
+    8,
+    'The solar concept places voltage, current and temperature sensing on an ESP32.',
+  ],
+  [
+    'Artificial intelligence|Machine learning',
+    0,
+    'Handwriting recognition needs a reviewer when a name is ambiguous.',
+  ],
+  [
+    'Artificial intelligence|Software',
+    2,
+    'The student prototype explores giving Gemini a task and context.',
+  ],
+  ['Electronics', 4, 'A transistor’s operating point determines how the simulated stage responds.'],
+  [
+    'Electronics|Communications',
+    8,
+    'Remote sensing raises a connectivity question. The concept does not specify a 5G deployment.',
+  ],
+  [
+    'Artificial intelligence',
+    0,
+    'Drafting is one part of the pipeline. Human review remains essential.',
+  ],
+  [
+    'Professional development',
+    7,
+    'Carvel involved shared responsibilities across frontend, data and ML.',
+  ],
+  [
+    'Professional development',
+    3,
+    'The drone concept is another setting for communicating work within a team.',
+  ],
+  ['Artificial intelligence', 5, 'Explore a collection of tools for learning about models.'],
+  [
+    'Artificial intelligence|Software',
+    2,
+    'Compare prompting concepts with the AI Studio prototype.',
+  ],
+  [
+    'Professional development',
+    0,
+    'Explore another public safety topic. This link does not identify a competition submission.',
+  ],
+];
 function progress() {
   all('.project').forEach((b, i) => b.classList.toggle('visited', explored.has(i)));
   // The closing drawing is assembled from one tilted loop per visited case.
@@ -354,6 +409,9 @@ function progress() {
       )
       .join('') +
     '</svg>';
+  all('.item').forEach((b) =>
+    b.classList.toggle('connected', explored.has(connections[+b.dataset.cert][1])),
+  );
   $('#progress').textContent = explored.size + ' / ' + projects.length;
   try {
     localStorage.setItem(storageKey, JSON.stringify([...explored]));
@@ -389,11 +447,21 @@ function project(i, back = '') {
       (btn.onclick = () => {
         all('.steps button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
         $('#insight').textContent = walkthroughs[i][3 + k];
+        $('.steps').style.setProperty('--step', k);
+        if (!reduceMotion.matches)
+          $('#insight').animate(
+            [
+              { opacity: 0.35, translate: '0 5px' },
+              { opacity: 1, translate: '0 0' },
+            ],
+            { duration: 255 },
+          );
       }),
   );
 }
 function log() {
   const complete = explored.size === projects.length;
+  const linked = connections.filter(([, i]) => explored.has(i)).length;
   show(
     'Discovery log',
     complete ? 'Collection complete' : 'Projects explored',
@@ -401,7 +469,9 @@ function log() {
       explored.size +
       ' of ' +
       projects.length +
-      ' project stories opened in this browser.</p>' +
+      ' project stories opened in this browser.</p><p>' +
+      linked +
+      ' related credentials marked in the archive.</p>' +
       (complete
         ? '<p>You’ve visited every project. All nine rings at the horizon are now lit. <a id="horizon" href="#contact">Visit the horizon</a></p>'
         : '') +
@@ -447,71 +517,133 @@ document.addEventListener('click', (e) => {
   const p = e.target.closest('[data-project]'),
     c = e.target.closest('[data-cert]');
   if (p) {
-    const from = modal.open ? ($('#reset') ? 'log' : 'recruit') : '';
+    const origin = p.dataset.origin;
+    const from =
+      origin !== undefined ? 'credential' : modal.open ? ($('#reset') ? 'log' : 'recruit') : '';
     project(
       +p.dataset.project,
       from
         ? '<button id="return" class="jump">Return to ' +
-            (from === 'log' ? 'discovery log' : 'recruiter view') +
+            (from === 'credential'
+              ? 'credential'
+              : from === 'log'
+                ? 'discovery log'
+                : 'recruiter view') +
             '</button>'
         : '',
     );
-    if (from) $('#return').onclick = from === 'log' ? log : recruiter;
+    if (from)
+      $('#return').onclick =
+        from === 'credential' ? () => credential(+origin) : from === 'log' ? log : recruiter;
   }
   if (c) {
-    const [id, title, issuer, type, desc, key] = certs[+c.dataset.cert];
-    show(
-      type,
-      title,
-      '<p><b>' +
-        issuer +
-        '</b></p><p>' +
-        desc +
-        '</p>' +
-        (id
-          ? '<img src="assets/credentials/' +
-            id +
-            '.jpg" alt="' +
-            title +
-            ' credential for Dhureen P"><a href="assets/credentials/' +
-            id +
-            '.jpg" target="_blank" rel="noopener">View full size</a> '
-          : '') +
-        (key ? '<a href="https://coursera.org/verify/' + key + '">Verify on Coursera</a>' : ''),
-    );
+    const rect = c.getBoundingClientRect();
+    credential(+c.dataset.cert);
+    if (
+      !reduceMotion.matches &&
+      rect.top < innerHeight &&
+      rect.bottom > 0 &&
+      c.classList.contains('item')
+    ) {
+      const end = modal.getBoundingClientRect();
+      const dx = rect.left + rect.width / 2 - end.left - end.width / 2;
+      const dy = rect.top + rect.height / 2 - end.top - end.height / 2;
+      modal.animate(
+        [
+          { translate: dx * 0.26 + 'px ' + dy * 0.26 + 'px', scale: 0.84, opacity: 0.3 },
+          { translate: '0 0', scale: 1, opacity: 1 },
+        ],
+        { duration: 390, easing: 'cubic-bezier(.2,.78,.24,1)' },
+      );
+    }
   }
 });
-const kind = $('#kind');
+function credential(i) {
+  const [id, title, issuer, type, desc, key] = certs[i];
+  const [topics, related, reason] = connections[i];
+  const print = id
+    ? `<div class="print"><img src="assets/credentials/${id}.jpg" alt="${title} credential for Dhureen P"></div>
+ <div class="zoom"><button class="light" aria-pressed="false">Zoom in</button>
+ <a href="assets/credentials/${id}.jpg" target="_blank" rel="noopener">Full image ↗</a></div>`
+    : '<p>Public record · Image unavailable</p>';
+  show(
+    type,
+    title,
+    `<p><b>${issuer}</b></p>${print}
+ <p>${desc}</p>${key ? '<a href="https://coursera.org/verify/' + key + '">Verify on Coursera ↗</a>' : ''}
+ <h3>Related work</h3><p>${reason}</p>
+ <button class="jump" data-project="${related}" data-origin="${i}">${projects[related][0]} ↗</button>
+ <p class="topics">${topics.replaceAll('|', ' · ')}</p>`,
+  );
+  const zoom = $('.zoom button');
+  if (zoom)
+    zoom.onclick = () => {
+      const sheet = $('.print');
+      const on = sheet.classList.toggle('magnified');
+      zoom.textContent = on ? 'Fit image' : 'Zoom in';
+      zoom.setAttribute('aria-pressed', on);
+      sheet.tabIndex = on ? 0 : -1;
+      if (on) {
+        sheet.scrollLeft = (sheet.scrollWidth - sheet.clientWidth) / 2;
+        sheet.focus({ preventScroll: true });
+      }
+    };
+}
+const kind = $('#kind'),
+  subject = $('#subject'),
+  wall = $('#certs');
 for (const type of new Set(certs.map((c) => c[3]))) kind.add(new Option(type, type));
-kind.onchange = () => archive(!!kind.value);
+for (const topic of new Set(connections.flatMap((c) => c[0].split('|'))))
+  subject.add(new Option(topic, topic));
+kind.onchange = subject.onchange = () => archive(!!(kind.value || subject.value));
 function archive(full) {
-  $('#more').hidden = !!kind.value;
+  const filtering = !!(kind.value || subject.value);
+  $('#more').hidden = filtering;
   $('#more').setAttribute('aria-expanded', full);
   $('#more').textContent = full
     ? 'Show featured credentials'
     : 'Show all ' + certs.length + ' credentials';
-  $('#certs').innerHTML = certs
+  wall.innerHTML = certs
     .slice(0, full ? certs.length : 3)
-    .map(([id, title, issuer, type], i) =>
-      kind.value && kind.value !== type
-        ? ''
-        : '<button class="item" data-cert="' +
-          i +
-          '">' +
-          (id
-            ? '<img loading="lazy" src="assets/credentials/' + id + '.jpg" alt="">'
-            : '<span class="seal" aria-hidden="true">DP</span>') +
-          '<b>' +
-          title +
-          '</b><small>' +
-          issuer +
-          '<br>' +
-          type +
-          '</small><strong aria-hidden="true">+</strong></button>',
-    )
+    .map(([id, title, issuer, type], i) => {
+      if (
+        (kind.value && kind.value !== type) ||
+        (subject.value && !connections[i][0].split('|').includes(subject.value))
+      )
+        return '';
+      const art = id
+        ? '<img loading="lazy" src="assets/credentials/' + id + '.jpg" alt="">'
+        : '<span class="seal">Text record</span>';
+      return `<button class="item" data-cert="${i}"><span class="mount">${art}</span>
+   <b>${title}</b><small>${issuer}<br>${type}</small><strong aria-hidden="true">+</strong></button>`;
+    })
     .join('');
+  all('.item').forEach((b) =>
+    b.classList.toggle('connected', explored.has(connections[+b.dataset.cert][1])),
+  );
+  const n = wall.childElementCount;
+  $('#count').textContent = n
+    ? n + ' of ' + certs.length + ' records · Select a credential to explore related work'
+    : 'No matching records. Change a filter or reset both.';
+  if (!n) {
+    const reset = document.createElement('button');
+    reset.textContent = 'Reset filters';
+    reset.className = 'light';
+    reset.onclick = () => {
+      kind.value = subject.value = '';
+      archive(false);
+      subject.focus();
+    };
+    wall.append(reset);
+  }
 }
+$('#layout').onclick = () => {
+  const gallery = wall.classList.toggle('wall');
+  $('#layout').setAttribute('aria-pressed', !gallery);
+  $('#layout').textContent = gallery ? 'List view' : 'Gallery view';
+};
 archive(false);
+
 $('#more').onclick = () => {
   const full = $('#more').getAttribute('aria-expanded') === 'true';
   archive(!full);
@@ -914,3 +1046,137 @@ modal.addEventListener('close', () => {
     history.replaceState(null, '', location.pathname + location.search);
 });
 openRecruiterLink();
+
+// Native dialogs retain keyboard dismissal and restore the trigger on close.
+(() => {
+  const panel = $('#palette'),
+    field = $('#palette input'),
+    list = $('#matches');
+  const items = [
+    ...['home', 'work', 'lab', 'study', 'skills', 'archive', 'about', 'contact'].map((id) => {
+      const section = $('#' + id);
+      return [
+        'Chapter',
+        id === 'home' ? 'Home' : section.querySelector('h2').textContent,
+        () => {
+          location.hash = id;
+          section.scrollIntoView();
+        },
+        id,
+      ];
+    }),
+    ['Guide', 'Ask BECOMING', () => $('#ask').click()],
+    ['Profile', 'Recruiter view', recruiter],
+    ...projects.map(([name, type, , , , stack], i) => [
+      'Project',
+      name,
+      () => project(i),
+      type + ' ' + stack,
+    ]),
+    ...certs.map(([, name, issuer], i) => [
+      'Credential',
+      name,
+      () => credential(i),
+      issuer + ' ' + connections[i][0],
+    ]),
+  ];
+  function results() {
+    const q = field.value.toLowerCase().trim();
+    list.replaceChildren();
+    for (const [group, title, run, tags = ''] of items) {
+      if (!(group + ' ' + title + ' ' + tags).toLowerCase().includes(q)) continue;
+      const button = document.createElement('button');
+      const tag = document.createElement('small');
+      tag.textContent = group;
+      button.append(title, tag);
+      button.onclick = () => {
+        panel.close();
+        run();
+      };
+      list.append(button);
+    }
+    if (!list.childElementCount) list.textContent = 'No matches. Try a project, issuer or subject.';
+    list.scrollTop = 0;
+  }
+  field.oninput = results;
+  $('#find').onclick = () => {
+    if (nav.classList.contains('open')) toggle(false);
+    field.value = '';
+    results();
+    panel.showModal();
+    field.focus();
+  };
+  $('#palette button').onclick = () => panel.close();
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !$('dialog[open]')) {
+      e.preventDefault();
+      $('#find').click();
+      return;
+    }
+    if (!panel.open) return;
+    const buttons = all('#matches button');
+    if (!buttons.length) return;
+    if (e.key === 'Enter' && e.target === field) {
+      e.preventDefault();
+      buttons[0].click();
+    }
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const i = buttons.indexOf(e.target);
+      if (e.key === 'ArrowUp' && i <= 0) field.focus();
+      else buttons[(i + (e.key === 'ArrowDown' ? 1 : -1)) % buttons.length].focus();
+    }
+  });
+})();
+// Short, event-driven light movement. No render loop when the wall is at rest.
+(() => {
+  const moving = () => !reduceMotion.matches && !document.hidden && !$('dialog[open]');
+  function reset(m) {
+    for (const name of ['--mx', '--my', '--glint']) m.style.removeProperty(name);
+  }
+  wall.addEventListener('pointermove', (e) => {
+    const m = e.target.closest('.item');
+    if (!m || !moving() || e.pointerType === 'touch' || !wall.classList.contains('wall')) return;
+    const rect = m.getBoundingClientRect(),
+      x = (e.clientX - rect.left) / rect.width - 0.5,
+      y = (e.clientY - rect.top) / rect.height - 0.5;
+    m.style.setProperty('--mx', x * 11 + 'deg');
+    m.style.setProperty('--my', -y * 9 + 'deg');
+    m.style.setProperty('--glint', 50 + x * 53 + '%');
+  });
+  wall.addEventListener('pointerout', (e) => {
+    const m = e.target.closest('.item');
+    if (m && !m.contains(e.relatedTarget)) reset(m);
+  });
+  reduceMotion.addEventListener('change', () => all('.item').forEach(reset));
+  let active = false,
+    previous = scrollY,
+    timer;
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting;
+    previous = scrollY;
+  }).observe(wall);
+  addEventListener(
+    'scroll',
+    () => {
+      if (!active || !moving()) return;
+      const delta = scrollY - previous;
+      previous = scrollY;
+      wall.style.setProperty('--tilt', Math.max(-4, Math.min(4, delta * 0.08)) + 'deg');
+      clearTimeout(timer);
+      timer = setTimeout(() => wall.style.removeProperty('--tilt'), 110);
+    },
+    { passive: true },
+  );
+  const enter = $('.enter');
+  enter.onpointermove = (e) => {
+    if (!moving() || e.pointerType !== 'mouse') return;
+    const box = enter.getBoundingClientRect();
+    enter.style.translate =
+      (e.clientX - box.left - box.width / 2) * 0.055 +
+      'px ' +
+      (e.clientY - box.top - box.height / 2) * 0.08 +
+      'px';
+  };
+  enter.onpointerleave = () => (enter.style.translate = '');
+})();

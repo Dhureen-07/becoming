@@ -9,6 +9,7 @@
       content="Explore Dhureen P’s work in AI, interactive software and electronics, from multilingual document processing to an immersive WebGL library. ECE student at NIE Mysuru."
     />
     <meta name="theme-color" content="#0b0908" />
+    <script src="theme.js"></script>
     <link rel="icon" href="assets/dp.svg" />
     <link rel="canonical" href="https://dhureen-p.workspace-068979.chatgpt.site/" />
     <meta property="og:title" content="DHUREEN P — Becoming" />
@@ -26,6 +27,7 @@
     <link rel="preload" href="assets/thread0.webp" media="(min-width:601px)" as="image" />
     <link rel="stylesheet" href="style.css" />
     <link rel="stylesheet" href="paper.css" />
+    <link rel="stylesheet" href="atelier.css" />
 
     <script type="application/ld+json">
       {
@@ -54,12 +56,11 @@
       >
       <nav id="nav" aria-label="Main">
         <a href="#home" aria-current="location">Home</a><a href="#work">Work</a
-        ><a href="#lab">Lab</a><a href="#skills">Skills</a
-        ><a class="mobile-link" href="#archive">Archive</a><a href="#about">About</a
-        ><a href="#contact">Contact</a>
+        ><a href="#lab">Lab</a><a href="#skills">Skills</a><a href="#archive">Archive</a
+        ><a href="#about">About</a><a href="#contact">Contact</a>
         <button class="mobile-link" data-recruit>Recruiter view</button>
       </nav>
-      <button class="recruit glass" data-recruit>
+      <button class="recruit glass" aria-label="Recruiter view" data-recruit>
         <svg viewBox="0 0 24 24">
           <rect x="2" y="7" width="20" height="14" rx="3" />
           <path d="M8 7V4q0-1 1-1h6q1 0 1 1v3M2 12q10 4 20 0M12 13v3" /></svg
@@ -69,6 +70,40 @@
         <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
       </button>
     </header>
+    <div class="atelierTools" role="region" aria-label="Exhibition controls">
+      <label title="Gallery lighting">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="8.5" />
+          <path class="dial" d="M12 3.5a8.5 8.5 0 0 0 0 17Z" />
+        </svg>
+        <select id="lighting" aria-label="Gallery lighting">
+          <option value="system">System</option>
+          <option value="light">Ivory Atelier · Light</option>
+          <option value="dark">Obsidian Atelier · Dark</option>
+        </select>
+      </label>
+      <button
+        id="find"
+        title="Search portfolio · Ctrl or ⌘ K"
+        aria-label="Search portfolio"
+        aria-haspopup="dialog"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="10" cy="10" r="7" />
+          <path d="m15 15 6 6" />
+        </svg>
+      </button>
+    </div>
+    <dialog id="palette" aria-label="Search portfolio">
+      <button class="round" aria-label="Close search">×</button>
+      <input
+        type="search"
+        aria-label="Search projects, credentials and chapters"
+        placeholder="Search the exhibition"
+        autofocus
+      />
+      <div id="matches"></div>
+    </dialog>
     <main>
       <section id="home" aria-label="Becoming">
         <div class="stage">
@@ -269,13 +304,23 @@
       <section class="pad" id="archive">
         <div class="eyebrow">Learning archive</div>
         <h2>Credentials</h2>
-        <label class="filter"
-          >Filter credentials
-          <select id="kind">
-            <option value="">All records</option>
-          </select>
-        </label>
-        <div id="certs"></div>
+        <div class="collection">
+          <label class="filter"
+            >Subject
+            <select id="subject">
+              <option value="">All subjects</option>
+            </select></label
+          >
+          <label class="filter"
+            >Record type
+            <select id="kind">
+              <option value="">All records</option>
+            </select>
+          </label>
+          <button class="light" id="layout" aria-pressed="false">List view</button>
+        </div>
+        <p id="count" role="status"></p>
+        <div id="certs" class="wall"></div>
         <button class="pill light" id="more" aria-expanded="false">Show all 12 credentials</button>
       </section>
       <section class="pad night" id="about">

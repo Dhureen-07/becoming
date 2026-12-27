@@ -22,6 +22,13 @@
     pointerX = 0,
     pointerY = 0;
 
+  let dusk = Number(document.documentElement.dataset.theme === 'dark'),
+    desired = dusk;
+  addEventListener('atelierlight', () => {
+    desired = Number(document.documentElement.dataset.theme === 'dark');
+    if (!renderer) dusk = desired;
+    else schedule();
+  });
   const models = Array.from(stage.querySelectorAll('.model'));
   const inspection = [0, 0, 0, 0];
   const targets = inspection.slice();
@@ -86,6 +93,7 @@
       y * 0.6,
       size,
       inspection[index],
+      dusk,
     );
   }
   async function activate() {
@@ -213,6 +221,7 @@
     tracks.hidden = position < 0.8;
     document.body.classList.toggle('in-tour', !tracks.hidden && scrollY < length + height * 0.55);
     const activeIndex = Math.min(3, Math.floor(position + 0.4));
+    stage.style.setProperty('--sun', 58 + x * 32 + '%');
     paint(activeIndex);
     cuts.forEach((cut, i) => cut.setAttribute('aria-pressed', activeIndex === i + 1));
     gallery.style.visibility = opening ? '' : 'hidden';
@@ -260,7 +269,10 @@
       inspection[i] += (targets[i] - inspection[i]) * blend;
       if (Math.abs(targets[i] - inspection[i]) < 0.001) inspection[i] = targets[i];
     }
+    dusk += (desired - dusk) * blend;
+    if (Math.abs(dusk - desired) < 0.002) dusk = desired;
     const done =
+      dusk === desired &&
       inspection.every((v, i) => v === targets[i]) &&
       Math.abs(goal - position) + Math.abs(x - pointerX) + Math.abs(y - pointerY) < 0.0005;
     if (done) {

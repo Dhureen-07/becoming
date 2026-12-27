@@ -1,8 +1,15 @@
 # BECOMING · DHUREEN P
 
+[Current Atelier review](ATELIER.md) · [Credential recording](docs/atelier/interaction.webp) · [New phone view](docs/atelier/390-dark-gallery.webp)
+
+![Obsidian Atelier](docs/atelier/1440-dark-entry.webp)
+
+Run node tools/atelier.mjs after installing the optional QA modules and starting the preview. Press Ctrl or Cmd + K for search. Use the circle beside it to choose a lighting mode.
+
+
 [Delivery report](QUALITY_REPORT.md) · [Watch the gallery](docs/evidence/tour.webp) · [Feature status](FEATURE_MATRIX.md) · [Assistant setup](AI_ARCHITECTURE.md)
 
-![Current review entrance](docs/evidence/after/1440-entry.webp)
+![Previous review entrance](docs/evidence/after/1440-entry.webp)
 
 [**Live portfolio**](https://dhureen-p.workspace-068979.chatgpt.site/) &nbsp; / &nbsp; [Recruiter view & résumé](https://dhureen-p.workspace-068979.chatgpt.site/#recruiter) &nbsp; / &nbsp; [Project index](https://dhureen-p.workspace-068979.chatgpt.site/#work) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhureen-p-447679315/)
 

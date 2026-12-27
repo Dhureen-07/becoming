@@ -1,5 +1,8 @@
 # Roadmap
 
+See [Current Atelier review](ATELIER.md) for pending physical device, model, privacy and release gates.
+
+
 Current priorities are in [the acceptance matrix](FEATURE_MATRIX.md). Next gates are live assistant evaluation, real-device testing and main privacy reconciliation.
 
 ## Completed migration

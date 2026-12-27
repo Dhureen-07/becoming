@@ -203,7 +203,34 @@ export function studio(canvas) {
   key.shadow.normalBias = 0.017;
   const fill = new T.DirectionalLight(0xffe1ff, 1.7);
   fill.position.set(3, 2, -3);
-  world.add(key, fill, new T.HemisphereLight(0xfffaff, 0xffb099, 1.38));
+  const bounce = new T.HemisphereLight(0xfffaff, 0xffb099, 1.38);
+  world.add(key, fill, bounce);
+  const evening = { value: 0 };
+  // Analytic reflection of two long luminaires in the alcove, in view space.
+  function reflect(part) {
+    const mat = part.material;
+    const compile = mat.onBeforeCompile.bind(mat);
+    const cacheKey = mat.customProgramCacheKey();
+    mat.customProgramCacheKey = () => cacheKey + '-atelier';
+    mat.onBeforeCompile = (shader) => {
+      compile(shader);
+      shader.uniforms.evening = evening;
+      shader.fragmentShader =
+        'uniform float evening;\n' +
+        shader.fragmentShader.replace(
+          '#include <opaque_fragment>',
+          `
+        vec3 ray=reflect(-normalize(vViewPosition),normal);
+        float edge=pow(1.-clamp(dot(normal,normalize(vViewPosition)),0.,1.),4.);
+        float topStrip=smoothstep(.83,.98,ray.y);
+        float sideStrip=1.-smoothstep(.04,.12+.24*roughnessFactor,abs(ray.x+.72));
+        vec3 ceiling=mix(vec3(1.,.91,.76),vec3(.55,.7,1.),evening);
+        vec3 glint=ceiling*topStrip+vec3(1.,.76,.44)*sideStrip;
+        outgoingLight+=glint*(.018+edge*.1+metalnessFactor*.48)*(1.+evening*.45);
+        #include <opaque_fragment>`,
+        );
+    };
+  }
   const pivot = new T.Group();
   world.add(pivot);
   let current, object;
@@ -216,10 +243,11 @@ export function studio(canvas) {
     });
   }
   return {
-    draw(index, x, y, size, inspection = 0) {
+    draw(index, x, y, size, inspection = 0, night = 0) {
       if (index !== current) {
         clear();
         object = exhibit(index);
+        object.children.forEach(reflect);
         pivot.add(object);
         current = index;
       }
@@ -245,6 +273,12 @@ export function studio(canvas) {
       }
       camera.position.z = 10 + t * 1.42;
       key.position.x = -4 + Math.sin(x) * 2 + t * 2;
+      evening.value = night;
+      key.intensity = 2.35 + night * 0.45;
+      key.color.set(0xfff0d9).lerp(new T.Color(0xffd49f), night);
+      fill.color.set(0xffe1ff).lerp(new T.Color(0xbad7ff), night);
+      fill.intensity = 1.7 + night * 1.5;
+      bounce.intensity = 1.38 - night * 0.75;
       renderer.render(world, camera);
     },
     dispose() {

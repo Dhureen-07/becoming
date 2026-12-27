@@ -1,5 +1,8 @@
 # Releases and synchronization
 
+Review candidate only. Include theme.js and atelier.css in the reviewed runtime. Preserve existing hosting bindings and check both themes, the archive and keyboard search in staging. Follow the explicit release and rollback process below.
+
+
 For the current review candidate see [gallery delivery](QUALITY_REPORT.md) and [server configuration](AI_ARCHITECTURE.md). The kinetic handoff below is historical. Keep public records and browser files under dist. Server and QA tools stay outside that root.
 
 [Production](https://dhureen-p.workspace-068979.chatgpt.site/) is the existing ChatGPT Site. GitHub holds a runnable public export. The runtime lives in dist. The three PNG originals, docs and tools stay outside the served directory. There are no build secrets or required environment variables.
