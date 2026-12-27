@@ -1,56 +1,133 @@
-# DHUREEN P — BECOMING
+# BECOMING · DHUREEN P
 
-> Intelligence meets engineering. An engineer in evolution.
+[**Live portfolio**](https://dhureen-p.workspace-068979.chatgpt.site/) &nbsp; / &nbsp; [Recruiter view & résumé](https://dhureen-p.workspace-068979.chatgpt.site/#recruiter) &nbsp; / &nbsp; [Project index](https://dhureen-p.workspace-068979.chatgpt.site/#work) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhureen-p-447679315/)
 
-[Live portfolio](https://dhureen-p.workspace-068979.chatgpt.site) · [GitHub profile](https://github.com/Dhureen-07) · [LinkedIn](https://www.linkedin.com/in/dhureen-p-447679315/)
+[![DHUREEN P — a figure at the threshold of an amber-lit mountain landscape. Open the live portfolio.](dist/assets/cover.jpg)](https://dhureen-p.workspace-068979.chatgpt.site/)
 
-An immersive engineering portfolio exploring applied AI, software and electronics through a cinematic spatial exhibition.
+I’m Dhureen P, a third-year Electronics and Communication Engineering student at the National Institute of Engineering, Mysuru. I’m looking for internships in **applied AI and software engineering**. My work ranges from recognising handwritten Kannada to designing a browser-based library and simulating an amplifier under a tight power budget.
 
-## Migration status
-Documentation is committed. The latest complete website source has not yet been recovered into this branch. See [PROJECT_STATUS](PROJECT_STATUS.md). The live link points to the previously published site; changes to this repository do not automatically deploy there.
+**Here to evaluate my work?** [Recruiter view](https://dhureen-p.workspace-068979.chatgpt.site/#recruiter) opens a short technical profile with three case studies, education, contact options and a one-page résumé. Each project explains what I contributed and how far the work progressed.
 
-## Experience
-Seven chapters: Arrival, Intelligence Lab, Workshop, Intelligence Constellation, Archive, Human Element and Horizon. Immersive mode prioritizes cinematic discovery; recruiter mode prioritizes immediate professional clarity.
+## Codex handoff
+
+Start on **main** with [agent instructions](AGENTS.md) and the [verified baseline](PROJECT_STATUS.md). The deployable source is in [dist](dist/). Run `node tools/release.mjs` before editing to compare all 136 public runtime files with the recovered publication.
+
+| Read | Purpose |
+| --- | --- |
+| [Current specification](MASTER_SPEC.md) · [Original brief](docs/ORIGINAL_BRIEF.md) | Resolve later creative decisions and retain the complete original requirements |
+| [Design system and references](DESIGN_SYSTEM.md) · [Original artwork](artwork/) | Inspect typography, visual tokens, motion, source plates and attribution |
+| [Deployment](DEPLOYMENT.md) · [File manifest](docs/release.json) | Understand release controls, public export differences and rollback |
+| [Roadmap](ROADMAP.md) · [Change history](CHANGELOG.md) | Continue from the latest working version |
+
+## Walk through the portfolio
+
+Scroll through the illuminated opening or choose **Scroll to enter**. The first three scenes follow a single idea across disciplines. How do you make information easier to read, find and measure?
+
+| Scene | Engineering question | Where to look |
+| --- | --- | --- |
+| KAAVAL | How can a reviewer turn a handwritten report into a searchable draft? | Handwriting recognition, translation and retrieval |
+| The Living Library | How do you browse without already knowing a title? | First-person navigation, neighbouring shelves and book inspection |
+| LIC Experiments | How does a power budget shape amplifier design? | DC operating point, time response and frequency sweep |
+
+[![KAAVAL illustration of document layers under a scanner](dist/assets/chapter-0.webp)](https://github.com/Dhureen-07/KAAVAL)
+
+Use the three controls at the bottom to revisit a scene. Choose **All projects** to leave the sequence. The illustrations introduce the projects. The linked repositories and demos provide the technical evidence.
 
 ## Project index
-- [Living Library](https://github.com/Dhureen-07/living-library-preview): immersive library browsing.
-- [BatchUp](https://github.com/Dhureen-07/Batchup): AI-assisted application.
-- [BatchUp Glassflow](https://github.com/Dhureen-07/batchup-glass-flow): interface project.
-- [LIC Experiments](https://github.com/Dhureen-07/LIC-Experiments): electronics experiments.
-- [ML Best Repos](https://github.com/Dhureen-07/ml-best-repos): ML resource collection.
-- [KAAVAL](https://github.com/Dhureen-07/KAAVAL): OCR, translation and retrieval-assisted workflows; confirm relationship to Carvel.
-- [Agri Drone](https://github.com/Dhureen-07/Agri-drone): collaborative project.
-- Cognitive Urban Digital Twin: proposed research, not a completed deployment.
 
-## Design references
-| Reference | Principle |
-|---|---|
-| [Tracewood](https://www.aura.build/templates/tracewood) | Scroll depth, tactile atmosphere |
-| [Veloce Privé](https://www.aura.build/templates/veloce-prive) | Luxury spatial exhibition |
-| [Pocket Quest](https://www.aura.build/templates/pocket-quest) | Discovery and optional gamification |
-| [Oddloop](https://www.aura.build/templates/oddloop) | Experimental composition |
-| [Vanta Digital Atelier](https://www.aura.build/templates/vanta-digital-atelier) | Art direction |
-| [Umbra](https://www.aura.build/templates/umbra-multipage-template) | Chapter hierarchy |
-| [Kerrline Prism 48](https://www.aura.build/templates/kerrline-prism-48) | Material and visual rhythm |
-| [ITom](https://itomdev.com/) | Interactive storytelling |
-| [Lusion](https://lusion.co/) | Cinematic rendering |
-| [Bruno Simon](https://bruno-simon.com/) | Playful spatial interaction |
-| [Active Theory](https://activetheory.net/) | Immersive environments |
-| [Apple Vision Pro](https://www.apple.com/apple-vision-pro/) | Spatial presentation only; no Apple typography |
-| [Awwwards](https://www.awwwards.com/) / [CSS Design Awards](https://www.cssdesignawards.com/) | Quality benchmarks |
+The collection distinguishes individual work, team contributions, simulations and early concepts. Project links lead to the corresponding public sources where available.
 
-Original artwork only; no copying proprietary assets. Premium editorial typography, selective glass, chrome, optical depth and cinematic lighting. Name: DHUREEN P.
+| Project | Contribution | Evidence or status |
+| --- | --- | --- |
+| [KAAVAL](https://github.com/Dhureen-07/KAAVAL) | Worked on document recognition, Kannada–English translation, retrieval and drafting | AI workflow prototype |
+| [The Living Library](https://github.com/Dhureen-07/living-library-preview) | Designed and built a first-person library with WebGL, camera controls and book inspection | [Explore the independent simulation](https://dhureen-07.github.io/living-library-preview/) |
+| [BatchUp](https://github.com/Dhureen-07/Batchup) | Developed a React and TypeScript student application with study, mentorship and career flows | Independent prototype |
+| [Agri Drone](https://github.com/Dhureen-07/Agri-drone) | Collaborated on an agricultural drone application concept | Team software concept |
+| [LIC Experiments](https://github.com/Dhureen-07/LIC-Experiments) | Simulated a common-source amplifier in LTspice using 180 nm CMOS | Independent DC, AC and transient analyses |
+| [ML Best Repos](https://github.com/Dhureen-07/ml-best-repos) | Curated third-party ML resources by topic | Independent learning collection |
+| BatchUp Glassflow | Developed student-facing screens and navigation | Independent interface study, private source |
+| Carvel | Contributed frontend, database work and selected ML components | Team contribution |
+| Solar monitoring | Designed a low-cost ESP32 sensing concept for Team BLADE | Parivarthan 2026 concept |
 
-## Codex onboarding
-Clone this repository and select main. Read [AGENTS.md](AGENTS.md), [PROJECT_STATUS.md](PROJECT_STATUS.md), and [ROADMAP.md](ROADMAP.md). Recover the latest site snapshot before editing. Preserve the existing live deployment until a replacement is tested.
+The **Cognitive Urban Digital Twin** is presented separately as a research proposal. The interactive city is a small explanatory model with no live infrastructure data or validated forecasts.
 
-## Deployment
-Earlier implementation used static HTML/CSS/JS, WebGL shaders and optimized images in dist, with Node validation and optional Python asset tools. Once recovered, inspect the actual scripts, serve dist locally, run checks, test all modes, then publish the verified output to the original hosting project. Keep the stable URL. Record release commit and audit results. No environment variables are required for the documented static implementation; add a placeholder-only .env.example if a future integration requires configuration.
+## Interactive studies
 
-## Privacy and maintenance
-Do not commit raw resumes, private certificates, contact records, credentials, tokens or unlicensed assets. Preserve public-safe artwork and documented licenses. Never claim unverified results or affiliations.
+| Section | Try this | What it demonstrates |
+| --- | --- | --- |
+| [Project index](https://dhureen-p.workspace-068979.chatgpt.site/#work) | Open a case study, then select **Explored** | A resettable, device-local record of the projects you have read |
+| [Urban digital twin](https://dhureen-p.workspace-068979.chatgpt.site/#lab) | Switch between normal operation, power loss and flooding | How a dependency between power and drainage can affect transport |
+| [Material study](https://dhureen-p.workspace-068979.chatgpt.site/#study) | Rotate the knot and compare Ember, Cobalt and Citrine | How curvature, reflections and an inlay affect perceived depth |
+| [Skills](https://dhureen-p.workspace-068979.chatgpt.site/#skills) | Pick one of five disciplines | The projects and courses behind each skill |
+| [Credentials](https://dhureen-p.workspace-068979.chatgpt.site/#archive) | Expand the archive and inspect a record | Nine course, simulation and participation records with issuer context and verification where available |
+| [About](https://dhureen-p.workspace-068979.chatgpt.site/#about) | Expand education, leadership or interests | My ECE background and community work in Mysuru |
 
-## Documentation
-- [AGENTS.md](AGENTS.md): development rules
-- [PROJECT_STATUS.md](PROJECT_STATUS.md): verified baseline and outstanding recovery
-- [ROADMAP.md](ROADMAP.md): prioritized development plan
+## Running the source
+
+The site is static HTML, CSS and JavaScript. The repository includes the fonts, artwork and graphics fallbacks. It needs no build step, package installation, database or API keys to run.
+
+```bash
+git clone https://github.com/Dhureen-07/becoming.git
+cd becoming
+python3 -m http.server 8080 --bind 127.0.0.1 --directory dist
+```
+
+Open [the local site](http://127.0.0.1:8080/). Press Ctrl+C to stop the server. Only the contents of [dist](dist/) are intended for web hosting.
+
+### Release checks
+
+Use Node.js 20 or later from the repository root.
+
+```bash
+node tools/check.mjs
+```
+
+The check validates JavaScript syntax, chapter order, internal links, local assets, metadata, nine credential images and 105 additional rotation frames. It also checks that temporary test files stay outside the release. The [manual checklist](docs/MAINTENANCE.md#release-checklist) covers interactions and visual review.
+
+## Architecture
+
+| Path | Responsibility |
+| --- | --- |
+| [dist/index.html](dist/index.html) | Page structure, headings, featured scenes, navigation, social preview and structured data |
+| [dist/style.css](dist/style.css) | Variable type, responsive crops, glass controls, scroll timelines and motion preferences |
+| [dist/exhibit.js](dist/exhibit.js) | Camera interpolation, perspective projection, aperture, scene selection and keyboard focus |
+| [dist/app.js](dist/app.js) | Project records, skill mapping, dialogs, local progress, city scenarios and optional sound |
+| [dist/form.js](dist/form.js) | Parametric geometry, WebGL 2 shaders, adaptive rendering and fallback rotation |
+| [dist/assets](dist/assets/) | WebP scenes, credential previews, font licences, social artwork and sculpture frames |
+| [tools](tools/) | Release checks and optional offline rendering scripts |
+| [Maintenance](docs/MAINTENANCE.md) | Editing content, regenerating assets, validation and rollback |
+
+### How the scroll sequence works
+
+The browser owns scrolling. A sticky viewport maps four viewport lengths to the entrance and three project scenes. The camera follows native scroll position with time-based damping. A circular mask opens at the portal’s measured centre. Independently projected embers, foreground walls and a moving text layer give the entrance depth. Each subsequent frame advances through CSS perspective.
+
+The animation loop stops when the camera and pointer settle. Inactive scenes are inert, so hidden buttons stay out of the tab order. Reduced motion and short screens use a linear sequence. **Work** and the keyboard skip link go straight to the index.
+
+### How the sculpture works
+
+An intersection observer starts the study near the viewport. On larger displays with WebGL 2 available, the page builds a parametric trefoil from a moving cross section along a closed curve. The shader approximates studio reflections and self-shadowing using samples along that curve. Dragging changes the view. During interaction the renderer adjusts its resolution if frames become slow, then stops requesting frames when the pose settles.
+
+On phones up to 600 CSS pixels wide, in reduced-motion or data-saving mode, and where WebGL is unavailable, a turntable uses 36 angles per finish. Each finish has a full-size starting image and 35 additional frames loaded as the visitor turns the sculpture. The first visit does not download the entire sequence.
+
+### Input, motion and privacy
+
+- **Pointer or touch** — drag the sculpture, inspect a project, or select a skill. Vertical swipes still scroll the page.
+- **Keyboard** — use Tab to move between controls, arrow keys to rotate, Home to reset, and Escape to close dialogs.
+- **Reduced motion** — native scrolling, static chapter layouts and manual sculpture controls remain available.
+- **Sound** — off by default. The waveform control starts a locally synthesised ambient chord.
+- **Progress** — only visited project indices are stored under `dp.explored.v1` in local storage. Reset them in the discovery log. Storage failures leave the page usable.
+- **Contact and résumé** — the public source directs visitors to the live site for these actions. The personal PDF and direct email address stay out of this repository.
+
+## Publishing and version history
+
+The **[live preview](https://dhureen-p.workspace-068979.chatgpt.site/)** and the GitHub About link point to the same production address. Publishing a revision of the same ChatGPT Site updates what visitors see at that address. A saved draft remains private until published.
+
+A daily ChatGPT task checks for successfully published Site revisions and explicit GitHub release requests. Ordinary commits stay in GitHub. Read the [release procedure](DEPLOYMENT.md) before requesting a publication. The original Site retains the personal résumé and direct email bindings. The public checkout links to those live actions.
+
+[Release checklist](docs/MAINTENANCE.md#release-checklist) · [Contribution guide](docs/CONTRIBUTING.md)
+
+## Credits and reuse
+
+The portfolio uses custom geometry, shaders, line studies and an isometric city. The atmospheric landscapes and chapter illustrations were created with generative AI for this site. [Archivo](dist/assets/archivo.txt) and [Manrope](dist/assets/manrope.txt) ship with their SIL Open Font Licences. The personal identity, credentials, issuer marks and project materials belong to their respective owners. Please replace personal material before adapting the design.
+
+[GitHub profile](https://github.com/Dhureen-07) · [LinkedIn](https://www.linkedin.com/in/dhureen-p-447679315/) · [Contact](https://dhureen-p.workspace-068979.chatgpt.site/#contact)

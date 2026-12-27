@@ -1,0 +1,14 @@
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.env*
+*.log
+.DS_Store
+coverage/
+reports/
+
+# Hosted-only files
+*.pdf
+tools/resume.py
+.openai/

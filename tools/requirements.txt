@@ -1,0 +1,6 @@
+# Optional asset generation only
+brotli
+fonttools
+moderngl
+numpy
+reportlab

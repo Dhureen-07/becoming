@@ -1,13 +1,26 @@
 # Roadmap
 
-## P0 — Recover and preserve
-Recover latest site snapshot, inventory files and assets, compare with prior archive, redact private data, commit reproducible baseline, verify deployment and rollback.
+## Completed migration
 
-## P1 — Premium visual overhaul
-Benchmark references in README. Create original spatial entrance, continuous camera choreography, foreground/midground/background parallax, tactile materials, typography experiments and seamless reversible chapter transitions. Avoid generic AI layouts. Test static first frame and mobile motion.
+- [x] Recover the successful version 3 hosting source and preserve the live address.
+- [x] Export the public runtime, original artwork, fonts, shaders, fallback frames and documentation.
+- [x] Add integrity checks and a daily release synchronization task.
 
-## P2 — Complete evidence-led experience
-Preserve recruiter mode; expand project exhibits with problem, architecture, contribution, status, evidence, lessons and links. Connect skills to projects and credentials. Add optional discovery progress and accessible inspection. Clearly label research demos. Resolve ownership and date discrepancies.
+## Next release
 
-## P3 — Production
-Run functional, responsive, keyboard, reduced-motion, WebGL fallback, privacy and performance checks. Optimize assets and rendering. Publish to stable URL, verify live content, update README/status, record commit and measured audits. Maintain rollback path.
+- [ ] Observe one explicitly requested release. Compare its recorded source revision and all public runtime hashes. Confirm direct contact and résumé still work on production.
+- [ ] Repeat real-device checks on iOS Safari, Android Chrome and desktop WebGL 2. Test touch rotation, slow connections, keyboard traversal and reduced motion.
+- [ ] Audit production with fresh mobile and desktop Lighthouse profiles. Record the date, version and observed scores. Investigate regressions against the targets in AGENTS.md.
+
+## Evidence and editorial review
+
+- [ ] Confirm the relationship between Carvel and KAAVAL and verify leadership dates. Keep roles distinct in the meantime.
+- [ ] Add owner-approved evidence for project decisions, tradeoffs and failures. Keep each case readable in recruiter mode.
+- [ ] Explain the city assumptions and distinguish hypothetical effects from observed outcomes.
+- [ ] Review new certificate previews for personal identifiers and permissions. Add personal photography only when explicitly approved.
+
+## Future design work
+
+- [ ] Compare portal framing across ultra-wide and short landscape screens. Keep the silhouette, scroll cue and name separate.
+- [ ] Test alternative material and typography treatments in a branch. Require static and motion comparisons, measured rendering impact and valid licences.
+- [ ] Prototype optional discovery rewards only if professional content remains directly accessible.
