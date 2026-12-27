@@ -41,6 +41,7 @@
       }
     </script>
     <script defer src="app.js"></script>
+    <script defer src="retrieve.js"></script>
     <script defer src="guide.js"></script>
     <script defer src="exhibit.js"></script>
     <script defer src="form.js"></script>
@@ -99,7 +100,7 @@
                 <img src="assets/thread1.webp" loading="lazy" alt="" />
               </button>
               <div class="legend">
-                <p class="caption">Applied AI</p>
+                <p class="caption">01 / Applied AI</p>
                 <h2>KAAVAL</h2>
                 <p>
                   From handwritten Kannada reports to searchable text and a first draft for human
@@ -115,7 +116,7 @@
                 <img src="assets/thread2.webp" loading="lazy" alt="" />
               </button>
               <div class="legend">
-                <p class="caption">Spatial software</p>
+                <p class="caption">02 / Spatial software</p>
                 <h2>The Living <br />Library</h2>
                 <p>
                   What if you could walk through a library in your browser and pick a book off the
@@ -131,7 +132,7 @@
                 <img src="assets/thread3.webp" loading="lazy" alt="" />
               </button>
               <div class="legend">
-                <p class="caption">Analog electronics</p>
+                <p class="caption">03 / Analog electronics</p>
                 <h2>LIC <br />Experiments</h2>
                 <p>Designing a CMOS amplifier around a power budget of just 0.4 milliwatts.</p>
                 <button class="pill glass" data-project="4">
@@ -304,7 +305,7 @@
               Simulink.
             </p>
           </details>
-          <details>
+          <details id="leadership">
             <summary>Community &amp; leadership</summary>
             <p>
               I’ve worked on events with the NIE IEEE Student Branch, media and visuals with Anvaya
@@ -350,6 +351,7 @@
         <button>How does OCR work in KAAVAL?</button
         ><button>What did Dhureen build with ESP32?</button><button>Explain retrieval</button>
       </div>
+      <button id="clearGuide">Clear conversation</button>
       <div id="messages" role="log" aria-live="polite"></div>
       <form id="question">
         <input

@@ -22,6 +22,11 @@ certs.forEach(([, name, issuer, type], i) =>
 );
 records.push(
   {
+    id: 'leadership',
+    name: 'Community and leadership',
+    text: 'Dhureen worked on NIE IEEE Student Branch events, Anvaya NIE IUCEE media and visuals and the Deccterous NIE technical committee. He represented Internshala on campus and participated in Parivarthan with Team BLADE.',
+  },
+  {
     id: 'lab',
     name: 'Cognitive Urban Digital Twin',
     text: 'Research proposal. The city demonstrates hypothetical failures of power, drainage and transport with fixed rules. Geospatial analysis and coordination between software agents are proposed work.',

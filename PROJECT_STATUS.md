@@ -1,5 +1,42 @@
 # Project status · 27 December 2026
 
+## Gallery review · review/tactile-studio
+
+[Full quality report](QUALITY_REPORT.md) · [Tests](TEST_REPORT.md) · [Known issues](FAILURE_ANALYSIS.md) · [Model setup](AI_ARCHITECTURE.md). No release.
+
+### Feature acceptance matrix
+
+Each row has four equal checks. The implemented column lists passing checks in order. The remaining column lists the next test or missing requirement, including dependencies. A dash means the four scoped checks passed. Percentages are verified scope counts. Desktop and phone evidence is indexed below. See FAILURE_ANALYSIS.md for specific defects and TEST_REPORT.md for test definitions. Baseline counts use the prior review and the new baseline captures. GitHub covers this review branch only.
+
+|Feature|Initial|Current|Target|Implemented and checked|Remaining or blocked|Evidence|
+|---|---:|---:|---:|---|---|---|
+|Architectural entrance|50%|75%|100%|Entry and direct work link, legible name, recessed arch|Full room geometry|Entry|
+|Signature 3D sculpture|75%|75%|100%|Woven turn, chrome rotation, offline turns|Hardware touch parity|Turn + smoke|
+|Environment|25%|50%|100%|Directional shadows, ribbed alcove and light gradient|Scene reflections, volumetric lighting|Entry + detail|
+|Cinematic camera|50%|75%|100%|Scroll approach, reverse, centred iris|Physical GPU pacing|Transition + inspect|
+|Scroll exploration|75%|75%|100%|Three jumps, reverse, native linear alternative|Cross-browser touch validation|Smoke + tour|
+|Typography|50%|75%|100%|Licensed variable type, responsive title, numbered captions|Physical font scaling|Entry + tour|
+|Liquid glass|25%|50%|100%|Readable contrast, frosted surfaces|Optical refraction, dispersion|Assistant + entry|
+|PBR materials|50%|75%|100%|Chrome finishes, woven shader, varied substrate roughness|Calibrated environment lighting|Study + detail|
+|Project exhibitions|75%|100%|100%|Nine cases, three steps, direct routes, reversible part inspection|—|Smoke + inspect|
+|Urban digital twin|100%|100%|100%|Proposal label, three scenarios, backup, node explanations|—|Lab + smoke|
+|Intelligence Constellation|75%|75%|100%|Six filters, project links, credential links|Screen reader traversal|Skills + smoke|
+|Credential Archive|100%|100%|100%|Twelve entries, nine previews, filters, text alternatives|—|Archive + smoke|
+|Human Element|50%|75%|100%|Bio, three disclosures, leadership deep link|Owner confirmation of dates|About + inspect|
+|Horizon|75%|75%|100%|Contact routes, discovery graphic, return route|Hosted actions|Contact + check|
+|Gamification|100%|100%|100%|Nine discoveries, persistence, reset, denied storage fallback|—|Smoke|
+|Recruiter mode|75%|75%|100%|Open, nested case return, focus restoration|Live résumé download|Recruiter + smoke|
+|Ask BECOMING|25%|75%|100%|Local evidence, question threshold, all destinations|Live model quality and cost gate|Evaluate + inspect|
+|Mobile|50%|75%|100%|Responsive widths, landscape, reading control reposition|Real devices|390 shots + smoke|
+|Accessibility|75%|75%|100%|Axe sample, keyboard focus, reduced motion|Assistive tech review|Smoke|
+|SEO|75%|75%|100%|Canonical and sitemap, single h1, lab threshold|Live indexing|Check + Lighthouse|
+|Security|50%|75%|100%|Public export, origin check, response limits and headers|Independent audit and hosting limits|Server + export|
+|GitHub synchronization|50%|50%|100%|Baseline branch published, review head verified|Observe scheduled transfer, reconcile main|Git history|
+|Production deployment|25%|25%|100%|Existing production retained|Staging parity, authorized publish, post-release verification|Deployment record|
+
+**Total** 56/92 initially (60.9%), 68/92 now (73.9%). This includes external release requirements. It is independent of visual scoring. Production retention is credited from the previous publication record and absence of a release action only.
+
+
 ## Tactile review branch
 
 The new candidate starts from 04906e8. See [the studio guide](docs/TACTILE.md) for build details and the assistant’s live service requirements.

@@ -19,6 +19,12 @@ const mime = {
 };
 const files = new Set(readdirSync('dist', { recursive: true }).map((f) => f.split(sep).join('/')));
 createServer((req, res) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'no-referrer');
+  res.setHeader(
+    'Content-Security-Policy',
+    "default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'",
+  );
   const path = req.url.split('?')[0].slice(1) || 'index.html';
   if (path === 'api/ask') return answer(req, res);
   if (path === 'assistant.json') {

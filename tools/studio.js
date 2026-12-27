@@ -11,6 +11,33 @@ function exhibit(index) {
   const group = new T.Group();
   function mesh(geo, color, x = 0, y = 0, z = 0) {
     const obj = new T.Mesh(geo, new T.MeshStandardMaterial({ color, roughness: 0.69 }));
+    // A subtle grain shared by the paper, timber and board substrates.
+    if (index && geo.type !== 'TubeGeometry') {
+      const wood = color === 0xb36738 || color === 0x87452f;
+      const foil = color === 0xffc164 || color === 0xffb347;
+      obj.material.roughness = foil ? 0.26 : wood ? 0.55 : 0.81;
+      obj.material.metalness = foil ? 0.43 : 0;
+      obj.material.customProgramCacheKey = () => (wood ? 'ash' : 'paper');
+      obj.material.onBeforeCompile = (shader) => {
+        shader.vertexShader =
+          'varying vec3 grain;\n' +
+          shader.vertexShader.replace(
+            '#include <begin_vertex>',
+            '#include <begin_vertex>\ngrain=position;',
+          );
+        shader.fragmentShader =
+          'varying vec3 grain;\n' +
+          shader.fragmentShader.replace(
+            '#include <color_fragment>',
+            '#include <color_fragment>\n' +
+              'float pulp=fract(sin(dot(floor(grain*164.),vec3(12.73,7.19,31.41)))*4358.);' +
+              'diffuseColor.rgb*=.93+.14*pulp;' +
+              (wood
+                ? 'diffuseColor.rgb*=.91+.09*sin(grain.y*144.+3.*sin(grain.x*3.+grain.z*5.));'
+                : ''),
+          );
+      };
+    }
     obj.position.set(x, y, z);
     obj.castShadow = obj.receiveShadow = true;
     group.add(obj);
@@ -50,6 +77,7 @@ function exhibit(index) {
         new T.TubeGeometry(strand, 840, 0.249, 18, true),
         [0xff6821, 0xff853c, 0xe74a19][j],
       );
+      tube.material.roughness = 0.83;
       tube.material.onBeforeCompile = (shader) => {
         shader.vertexShader =
           'varying vec2 weave;\n' +
@@ -61,7 +89,8 @@ function exhibit(index) {
             `#include <color_fragment>
        float yarn=weave.y*16.+weave.x*82.;
        float fiber=sin(yarn*6.28318)*.14+sin(yarn*18.84955)*.06;
-       diffuseColor.rgb*=.96+fiber*(1.-smoothstep(.25,.85,fwidth(yarn)));`,
+       float nap=fract(sin(dot(floor(weave*vec2(3600.,220.)),vec2(29.33,78.23)))*4318.);
+       diffuseColor.rgb*=.89+.18*nap+fiber*(1.-smoothstep(.25,.85,fwidth(yarn)));`,
           );
       };
     }
@@ -83,7 +112,18 @@ function exhibit(index) {
         0.03,
         i === 0 ? copper : ink,
       );
-    box(0.48, 0.38, 0.68, 3.35, 0.22, 0.22, mint);
+    // The brass rail marks the line being read.
+    box(0.48, 0.38, 0.68, 3.35, 0.18, 0.19, mint);
+    box(0.48, 0.38, 0.79, 3.18, 0.034, 0.02, 0xffc164);
+    for (let i = 0; i < 6; i++) {
+      mesh(
+        new T.TorusGeometry(0.115, 0.027, 8, 24),
+        0xffc164,
+        -0.96,
+        i * 0.48 - 0.71,
+        0.57,
+      ).rotation.x = 1.14;
+    }
     line(
       [
         [-2.4, -1.65, 0],
@@ -97,11 +137,16 @@ function exhibit(index) {
     for (const y of [-1.86, 0, 1.86]) box(0, y, 0, 4.45, 0.16, 1.3, 0xb36738);
     for (const x of [-2.1, 2.1]) box(x, 0, 0, 0.18, 3.86, 1.3, 0x87452f);
     for (let i = 0; i < 18; i++) {
+      const firstPart = group.children.length;
       const h = 1.12 + 0.47 * Math.abs(Math.sin(i * 7));
       const x = ((i % 9) - 4) * 0.425,
         y = (i < 9 ? -1.77 : 0.09) + h / 2;
       box(x, y, 0, 0.39, h, 1.07, [cream, copper, mint, blue, ink][i % 5]);
+      for (const shift of [0.09, 0.16])
+        box(x, y - h / 2 + shift, 0.54, 0.31, 0.023, 0.018, 0xffc164);
       box(x, y + h * 0.26, 0.54, 0.27, 0.05, 0.015, 0xffc164);
+      if (i === 13)
+        for (const part of group.children.slice(firstPart)) part.userData.selected = true;
     }
     line(
       [
@@ -123,12 +168,18 @@ function exhibit(index) {
       for (const x of [-1.77, 1.77]) mesh(new T.SphereGeometry(0.11, 12, 8), cream, x, y, 0.22);
     }
     box(0, 0, 0.54, 1.8, 2.68, 0.36, ink, 0.15);
+    for (const x of [-1.8, 1.8])
+      for (const y of [-1.56, 1.56])
+        mesh(new T.TorusGeometry(0.105, 0.037, 8, 24), 0xffb347, x, y, 0.13);
+    for (let i = 0; i < 8; i++) box(-0.56 + i * 0.16, -0.95, 0.73, 0.075, 0.3, 0.025, 0xffb347);
     line(
       Array.from({ length: 60 }, (_, i) => [i / 14 - 2.1, Math.sin(i * 0.28) * 0.65, 0.88]),
       0.073,
       0xff7828,
     );
   }
+  // Store rest poses so inspection and reverse scrolling never accumulate drift.
+  for (const part of group.children) part.userData.rest = part.position.clone();
   return group;
 }
 
@@ -147,7 +198,8 @@ export function studio(canvas) {
   const key = new T.DirectionalLight(0xfff0d9, 2.35);
   key.position.set(-4, 7, 5);
   key.castShadow = true;
-  key.shadow.mapSize.set(1024, 1024);
+  const shadowSize = innerWidth < 700 ? 512 : 1024;
+  key.shadow.mapSize.set(shadowSize, shadowSize);
   key.shadow.normalBias = 0.017;
   const fill = new T.DirectionalLight(0xffe1ff, 1.7);
   fill.position.set(3, 2, -3);
@@ -164,7 +216,7 @@ export function studio(canvas) {
     });
   }
   return {
-    draw(index, x, y, size) {
+    draw(index, x, y, size, inspection = 0) {
       if (index !== current) {
         clear();
         object = exhibit(index);
@@ -173,7 +225,26 @@ export function studio(canvas) {
       }
       if (canvas.width !== size) renderer.setSize(size, size, false);
       pivot.rotation.set(0.16 + y, 0.32 + x, 0);
-      key.position.x = -4 + x * 2;
+      const t = inspection;
+      if (index) {
+        for (const part of object.children) {
+          const rest = part.userData.rest;
+          part.position.copy(rest);
+          if (index === 1) {
+            part.position.x += (rest.z < 0 ? -0.82 : rest.z > 0.5 ? 0.55 : 0) * t;
+            part.position.z += rest.z * t;
+          } else if (index === 2 && part.userData.selected) {
+            part.position.z += 1.48 * t;
+            part.position.y += 0.22 * t;
+          } else if (index === 3) {
+            part.position.z +=
+              (rest.z * 1.55 + (part.geometry.type === 'TubeGeometry' ? 1.65 : 0)) * t;
+          }
+        }
+        pivot.rotation.y += t * (index === 1 ? 0.55 : -1.03);
+      }
+      camera.position.z = 10 + t * 1.42;
+      key.position.x = -4 + Math.sin(x) * 2 + t * 2;
       renderer.render(world, camera);
     },
     dispose() {

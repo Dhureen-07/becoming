@@ -1,5 +1,7 @@
 # Roadmap
 
+Current priorities are in [the acceptance matrix](FEATURE_MATRIX.md). Next gates are live assistant evaluation, real-device testing and main privacy reconciliation.
+
 ## Completed migration
 
 - [x] Recover the successful version 3 hosting source and preserve the live address.

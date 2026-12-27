@@ -23,9 +23,26 @@
     pointerY = 0;
 
   const models = Array.from(stage.querySelectorAll('.model'));
+  const inspection = [0, 0, 0, 0];
+  const targets = inspection.slice();
+  const notes = [
+    [
+      'Separate sheets',
+      'TrOCR reads handwriting. NLLB translates the text. A person checks the draft.',
+    ],
+    [
+      'Pull a book',
+      'The camera moves through simulated shelves. Selecting a book brings it closer for inspection.',
+    ],
+    [
+      'Trace the signal',
+      'A common-source stage inverts the input. The orange curve illustrates a signal, not measured data.',
+    ],
+  ];
   let focusTarget,
     renderer,
     loading,
+    unavailable,
     activeModel = -1,
     angle = 0,
     lastDraw = 0;
@@ -49,26 +66,39 @@
     if (!renderer) return;
     if (!models[index]) return;
     if (activeModel !== index) {
+      lastDraw = 0;
       activeModel = index;
       models[index].append(canvas);
     }
+    const moving =
+      Math.abs(position - goal) + Math.abs(x - pointerX) + Math.abs(y - pointerY) > 0.01 ||
+      inspection[index] !== targets[index];
     const size = Math.min(
+      moving ? (innerWidth < 700 ? 350 : 570) : Infinity,
       innerWidth < 700 ? 460 : 820,
       Math.ceil(models[index].offsetWidth * Math.min(1.4, devicePixelRatio)),
     );
-    if (performance.now() - lastDraw < 28 && frame && position !== goal) return;
+    if (performance.now() - lastDraw < 14 && moving && canvas.width === size) return;
     lastDraw = performance.now();
     renderer.draw(
       index,
       (index === 0 ? angle : 0) + x * 0.76 + (position - index) * 0.42,
       y * 0.6,
       size,
+      inspection[index],
     );
   }
   async function activate() {
-    if (renderer || loading || !enabled.matches || navigator.connection?.saveData) return;
+    if (unavailable || renderer || loading || !enabled.matches || navigator.connection?.saveData)
+      return;
     loading = true;
     try {
+      if (
+        !canvas.getContext('webgl2', { alpha: true, antialias: true, preserveDrawingBuffer: true })
+      ) {
+        unavailable = true;
+        return;
+      }
       const lib = await import('./studio.js');
       if (enabled.matches && scrollY < length + height * 0.5 && !document.hidden) {
         renderer = lib.studio(canvas);
@@ -101,16 +131,32 @@
     if (enabled.matches) {
       activate();
       jump(i + 1);
-    }
-    else scenes[i].scrollIntoView();
+    } else scenes[i].scrollIntoView();
   }
   stops.forEach((name, i) => {
+    const legend = scenes[i].lastElementChild;
+    const description = legend.querySelector('p:not(.caption)');
+    const original = description.textContent.trim();
+    description.setAttribute('aria-live', 'polite');
+    const inspect = document.createElement('button');
+    inspect.className = 'inspect';
+    inspect.setAttribute('aria-pressed', 'false');
+    inspect.textContent = notes[i][0] + ' +';
+    inspect.onclick = () => {
+      const show = !targets[i + 1];
+      targets[i + 1] = Number(show);
+      description.textContent = show ? notes[i][1] : original;
+      inspect.textContent = show ? 'Back to overview −' : notes[i][0] + ' +';
+      inspect.setAttribute('aria-pressed', show);
+      activate();
+      schedule();
+    };
     scenes[i].id = 'tour-' + name;
     const link = document.createElement('a');
     link.href = '#tour-' + name;
     link.textContent = 'Link to stop';
     link.className = 'permalink';
-    scenes[i].lastElementChild.append(link);
+    scenes[i].lastElementChild.append(link, inspect);
   });
   function follow() {
     const index = stops.findIndex((s) => location.hash === '#tour-' + s);
@@ -138,7 +184,7 @@
     { passive: true },
   );
   function render() {
-    // The portal centre is measured on the source plate, before camera transforms.
+    // The aperture follows the niche as it moves to centre.
     const enterDepth = clamp(position);
     const approach = ease(enterDepth);
     const zoom = 1 + approach * approach * 2.85;
@@ -186,6 +232,7 @@
       scene.inert = !active || arrival < 0.55 || departure > 0.45;
       cuts[i].style.setProperty('--length', clamp((position - i - 0.69) / 0.7) * 100 + '%');
       if (!active) return;
+      scene.style.setProperty('--drift', x * 1.2 + (arrival - 1) * 10 + '%');
       const z = (arrival - 1) * 85 + departure * 60;
       const distance = clamp(position - i - 0.65);
       scene.style.transform =
@@ -209,7 +256,12 @@
     position += (goal - position) * blend;
     x += (pointerX - x) * blend;
     y += (pointerY - y) * blend;
+    for (let i = 1; i < 4; i++) {
+      inspection[i] += (targets[i] - inspection[i]) * blend;
+      if (Math.abs(targets[i] - inspection[i]) < 0.001) inspection[i] = targets[i];
+    }
     const done =
+      inspection.every((v, i) => v === targets[i]) &&
       Math.abs(goal - position) + Math.abs(x - pointerX) + Math.abs(y - pointerY) < 0.0005;
     if (done) {
       position = goal;
@@ -262,8 +314,8 @@
     length = stage.parentElement.offsetHeight - height;
     gate.style.transform = 'none';
     const box = gate.getBoundingClientRect();
-    axis = box.left + box.width * 0.4965;
-    horizon = box.top - stage.getBoundingClientRect().top + box.height * 0.696;
+    axis = box.left + box.width * 0.5;
+    horizon = box.top - stage.getBoundingClientRect().top + box.height * 0.5;
     radius = box.width * 0.1425;
     position = goal = clamp(scrollY / length) * 4;
     render();
@@ -300,6 +352,10 @@
   addEventListener('scroll', read, { passive: true });
   addEventListener('resize', measure);
   enabled.addEventListener('change', measure);
+  const observer = new IntersectionObserver(([entry]) => {
+    document.body.classList.toggle('reading', !entry.isIntersecting);
+  });
+  observer.observe(stage.parentElement);
   measure();
   follow();
 })();

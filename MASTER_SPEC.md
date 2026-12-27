@@ -1,5 +1,7 @@
 # BECOMING · Current specification
 
+The approved review branch uses the tactile gallery, Bricolage Grotesque and Manrope. It supersedes the entrance and type directions below for this review only. Preserve the production version and hosted bindings until explicitly released. See QUALITY_REPORT.md.
+
 [Read the complete original development directive](docs/ORIGINAL_BRIEF.md). It preserves the original wording across all 19 sections, including the design references, chapter plan, performance goals, implementation phases and delivery criteria. It is historical design context. Its closing command does not authorize starting a rebuild.
 
 ## Final decisions that supersede the brief

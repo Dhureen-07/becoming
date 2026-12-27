@@ -1,5 +1,7 @@
 # Releases and synchronization
 
+For the current review candidate see [gallery delivery](QUALITY_REPORT.md) and [server configuration](AI_ARCHITECTURE.md). The kinetic handoff below is historical. Keep public records and browser files under dist. Server and QA tools stay outside that root.
+
 [Production](https://dhureen-p.workspace-068979.chatgpt.site/) is the existing ChatGPT Site. GitHub holds a runnable public export. The runtime lives in dist. The three PNG originals, docs and tools stay outside the served directory. There are no build secrets or required environment variables.
 
 ## Routine development

@@ -1,5 +1,9 @@
 # Change history
 
+## 27 December 2026 · Gallery review
+
+Added recessed displays, three reversible inspection poses, grain and foil shading, moving-resolution limits and mobile reading controls. Shared retrieval across browser and Node, added public leadership evidence and tested 70 questions. See [the report](QUALITY_REPORT.md). Production unchanged.
+
 ## 2026-12-27 · Codex handoff
 
 Recovered the version 3 source into GitHub. Added the original brief, current overrides, art plates, export utility, file integrity record, release procedure and project instructions. Production stayed unchanged.

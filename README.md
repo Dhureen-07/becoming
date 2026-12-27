@@ -1,5 +1,9 @@
 # BECOMING · DHUREEN P
 
+[Delivery report](QUALITY_REPORT.md) · [Watch the gallery](docs/evidence/tour.webp) · [Feature status](FEATURE_MATRIX.md) · [Assistant setup](AI_ARCHITECTURE.md)
+
+![Current review entrance](docs/evidence/after/1440-entry.webp)
+
 [**Live portfolio**](https://dhureen-p.workspace-068979.chatgpt.site/) &nbsp; / &nbsp; [Recruiter view & résumé](https://dhureen-p.workspace-068979.chatgpt.site/#recruiter) &nbsp; / &nbsp; [Project index](https://dhureen-p.workspace-068979.chatgpt.site/#work) &nbsp; / &nbsp; [LinkedIn](https://www.linkedin.com/in/dhureen-p-447679315/)
 
 [![DHUREEN P — a figure at the threshold of an amber-lit mountain landscape. Open the live portfolio.](dist/assets/cover.jpg)](https://dhureen-p.workspace-068979.chatgpt.site/)
@@ -15,7 +19,7 @@ See [the tactile studio guide](docs/TACTILE.md) for the new tour, renderer, assi
 Run `node tools/check.mjs` and `node tools/preview.mjs`, then open [the local review](http://127.0.0.1:8198/). Chrome users can run the optional regression suite in a second terminal with Node 24.
 
 ```sh
-npm install --prefix .qa --no-save playwright-core@1.66.1 @axe-core/playwright@4.14.1 lighthouse@13.9.1
+npm install --prefix .qa --no-save playwright-core@1.66.1 @axe-core/playwright@4.14.1 lighthouse@13.9.1 sharp@0.35.6
 node tools/smoke.mjs
 ```
 

@@ -1,5 +1,9 @@
 # Art direction and interaction
 
+## Gallery review overrides
+
+Use Bricolage Grotesque for display and Manrope for reading. Paper #fff6df, ink #281c23 and a warm apricot action sit on lavender, amber, mint and clay. A stitched rim identifies navigation. Frost only small surfaces. Keep captions numbered, case access separate from inspection and the key light above left. The illustrated gate and earlier dark visual rules below describe earlier versions. The active origin is now the center of the niche. Keep paper.css after style.css.
+
 The first frame pairs oversized warm-white lettering with the scale of a solitary figure facing a glowing circular opening. The architectural walls frame the name. A visitor can understand the identity and career focus before moving.
 
 ## Visual tokens

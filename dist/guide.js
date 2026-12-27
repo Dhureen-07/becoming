@@ -63,67 +63,27 @@
         select.onchange();
         if (el('more').getAttribute('aria-expanded') === 'false') el('more').click();
         document.querySelector('#certs [data-cert="' + id + '"]').click();
-      } else location.hash = row.id;
+      } else {
+        if (row.id === 'leadership') el(row.id).open = true;
+        location.hash = row.id;
+        el(row.id).scrollIntoView();
+      }
     };
   }
   function local(q) {
-    const concept = concepts.find(([re]) => re.test(q));
-    const words =
-      q
-        .toLowerCase()
-        .match(/[a-z0-9]{3,}/g)
-        ?.filter(
-          (w) =>
-            ![
-              'the',
-              'does',
-              'did',
-              'with',
-              'dhureen',
-              'work',
-              'and',
-              'how',
-              'what',
-              'his',
-              'project',
-              'about',
-              'explain',
-              'use',
-              'for',
-              'which',
-              'was',
-              'can',
-              'you',
-              'that',
-              'this',
-              'are',
-              'tell',
-              'build',
-            ].includes(w),
-        ) || [];
-    const ranked = records
-      .map((row) => ({
-        row,
-        score: words.reduce(
-          (n, w) =>
-            n +
-            (row.name.toLowerCase().includes(w) ? 5 : row.text.toLowerCase().includes(w) ? 1 : 0),
-          0,
-        ),
-      }))
-      .sort((a, b) => b.score - a.score);
-    let row = ranked[0].score ? ranked[0].row : null;
+    const ranked = retrieve(records, q, previous);
+    const concept = ranked && concepts.find(([re]) => re.test(q));
+    let row = ranked?.[0];
     if (concept) {
       add('p', concept[1]);
-      row = records.find((r) => r.name === concept[2]) || row;
+      row ??= records.find((r) => r.name === concept[2]);
     }
-    if (!row && /\bit\b|that project/i.test(q)) row = records.find((r) => r.id === previous);
     if (row) {
       if (row.id.startsWith('work-')) {
-        const [status, , role] = row.text.split(' · ');
+        const [status] = row.text.split(' · ');
         add('b', row.name + ' · ' + status);
-        add('p', row.role || role);
-      } else add('p', row.text);
+        add('p', row.text.slice(status.length + 3));
+      } else add('p', row.name + ' · ' + row.text);
       cite(row);
       previous = row.id;
     } else
@@ -145,7 +105,7 @@
     send.textContent = 'Stop';
     try {
       records ??= await fetch('evidence.json', { signal: task.signal }).then((r) => r.json());
-      if (!online) return local(q);
+      if (!online || !retrieve(records, q, previous)) return local(q);
       const res = await fetch('/api/ask', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -175,6 +135,7 @@
     }
   }
   el('ask').onclick = async () => {
+    online = false;
     panel.showModal();
     input.focus();
     try {
@@ -183,8 +144,16 @@
       online = false;
     }
     el('mode').textContent = online
-      ? 'AI assistant · Verify answers with the linked sources'
+      ? 'AI · Sends questions and selected public evidence to OpenAI. Avoid personal data. Check sources.'
       : 'Local evidence finder · Projects and engineering notes';
+  };
+  el('clearGuide').onclick = () => {
+    request?.abort();
+    previous = '';
+    log.replaceChildren();
+    el('starters').hidden = false;
+    input.value = '';
+    input.focus();
   };
   el('dismiss').onclick = () => panel.close();
   panel.onclose = () => request?.abort();

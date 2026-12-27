@@ -1,3 +1,4 @@
+import retrieve from '../dist/retrieve.js';
 import { readFileSync } from 'node:fs';
 const records = JSON.parse(readFileSync('dist/evidence.json', 'utf8'));
 const { OPENAI_API_KEY: key, BECOMING_MODEL: model } = process.env;
@@ -31,17 +32,13 @@ export async function answer(req, res) {
     const { question, previous } = JSON.parse(body);
     if (typeof question !== 'string' || question.length > 600 || !question.trim())
       return reply(400, {});
-    const words = question.toLowerCase().match(/[a-z0-9]{3,}/g) || [];
-    const score = (r) =>
-      words.reduce(
-        (n, w) =>
-          n + (r.name.toLowerCase().includes(w) ? 5 : r.text.toLowerCase().includes(w) ? 1 : 0),
-        r.id === previous ? 4 : 0,
-      );
-    const evidence = records
-      .slice()
-      .sort((a, b) => score(b) - score(a))
-      .slice(0, 5);
+    const matches = retrieve(records, question, previous);
+    if (!matches)
+      return reply(200, {
+        answer: 'I can only discuss public evidence and engineering topics.',
+        sources: [],
+      });
+    const evidence = matches.slice(0, 5);
     used++;
     const response = await fetch('https://api.openai.com/v1/chat/completions', {
       method: 'POST',
@@ -72,7 +69,11 @@ export async function answer(req, res) {
     const result = JSON.parse((await response.json()).choices[0].message.content);
     if (
       typeof result.answer !== 'string' ||
+      !result.answer.trim() ||
+      result.answer.length > 2000 ||
+      /https?:|www\.|@|<[^>]+>|\d{9,}/i.test(result.answer) ||
       !Array.isArray(result.sources) ||
+      (evidence.length && !result.sources.length) ||
       result.sources.some((id) => !evidence.some((r) => r.id === id))
     )
       throw Error();
