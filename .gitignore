@@ -12,3 +12,7 @@ reports/
 *.pdf
 tools/resume.py
 .openai/
+
+.qa/
+/*.jpg
+/*.png

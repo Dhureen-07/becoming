@@ -92,6 +92,94 @@ const projects = [
     'Parivarthan 2026 · Team BLADE',
   ],
 ];
+// Review points explain the engineering constraints, without implying test results.
+const walkthroughs = [
+  [
+    'Read',
+    'Translate',
+    'Review',
+    'TrOCR extracts handwriting. A misread name can survive translation.',
+    'NLLB-200 translates between Kannada and English. Keep the source available to check ambiguous terms.',
+    'Retrieval supplies context for a draft FIR. A reviewer needs to check the facts against the report.',
+  ],
+  [
+    'Navigate',
+    'Browse',
+    'Inspect',
+    'A first-person camera makes position part of the interface. Reduced motion offers a gentler entrance.',
+    'Simulated shelves put related subjects side by side. This helps a reader who has no exact title in mind.',
+    'Opening a book separates inspecting a selection from moving through the room. The collection is simulated.',
+  ],
+  [
+    'Study',
+    'Mentors',
+    'Careers',
+    'The React prototype groups study planning and notes in one place.',
+    'Mentorship gives students a route from independent study to seeking guidance.',
+    'Career screens extend that path. The sample content illustrates navigation, without promising placements.',
+  ],
+  [
+    'Mission',
+    'Crops',
+    'Limits',
+    'The team concept starts with an operator planning a drone mission.',
+    'The interface brings crop information into the same workflow.',
+    'An AI Studio prototype can explore a screen flow. Validating a diagnosis would require field observations.',
+  ],
+  [
+    'DC bias',
+    'Transient',
+    'AC sweep',
+    'Set the operating point first. The 0.4 mW budget limits the available bias current.',
+    'Compare input and output over time to look for inversion and clipping.',
+    'Sweep frequency to examine gain and bandwidth. These are simulation steps, with no bench measurements claimed.',
+  ],
+  [
+    'Basics',
+    'Networks',
+    'Language',
+    'Start with scikit-learn to compare classical models.',
+    'Move to PyTorch for neural networks. The collection links to upstream projects.',
+    'Transformer libraries provide a route into language models. The work here is selection and organisation.',
+  ],
+  [
+    'Notes',
+    'Mentors',
+    'Routes',
+    'Notes give students a starting point in this interface study.',
+    'A separate mentor view keeps guidance distinct from study material.',
+    'React Router separates the views. The design question is how to return without losing context.',
+  ],
+  [
+    'Interface',
+    'Data',
+    'ML',
+    'My role included frontend development within a larger team.',
+    'I also worked on the database side of the application.',
+    'My ML contribution covered selected components. The project remains a team effort.',
+  ],
+  [
+    'Sense',
+    'Collect',
+    'Evaluate',
+    'An INA219 measures voltage and current. A DS18B20 adds temperature context.',
+    'The proposed ESP32 gathers readings from both sensors for a rural installation.',
+    'These signals could help investigate a drop in output. Prediction would require historical fault data.',
+  ],
+];
+function walkthrough(i) {
+  const data = walkthroughs[i];
+  return (
+    '<h3>Engineering notes</h3><div class="steps">' +
+    data
+      .slice(0, 3)
+      .map((label, k) => `<button aria-pressed="${k === 0}">${label}</button>`)
+      .join('') +
+    '</div><p id="insight" aria-live="polite">' +
+    data[3] +
+    '</p>'
+  );
+}
 const certs = [
   [
     54,
@@ -162,7 +250,24 @@ const certs = [
     'Participation',
     'Participation in a Student Partner training webinar.',
   ],
+  [64, 'Claude 101', 'Anthropic', 'Online course', 'An introduction to working with Claude.'],
+  [
+    65,
+    'Introduction to Prompt Engineering for Generative AI',
+    'LinkedIn Learning',
+    'Online course',
+    'Completed on 23 March 2025. The course covered AI prompting and prompt engineering.',
+  ],
+  [
+    63,
+    'Datathon 2026',
+    'Karnataka State Police',
+    'Participation',
+    'I participated in the Karnataka State Police Datathon 2026 and successfully submitted my entry.',
+  ],
 ];
+// Rank the gallery independently of the stable indices used by skills and related projects.
+const archiveOrder = [11, 0, 1, 2, 9, 10, 3, 6, 4, 5, 7, 8];
 const skills = [
   [
     'Applied AI',
@@ -170,7 +275,7 @@ const skills = [
     48,
     'I work with text extraction, translation and retrieval. In KAAVAL, a person can review the draft produced by the pipeline.',
     [0, 2, 5],
-    [0, 2, 3],
+    [0, 2, 3, 9, 10],
   ],
   [
     'Software',
@@ -204,6 +309,14 @@ const skills = [
     [3, 7],
     [7],
   ],
+  [
+    'Research',
+    82,
+    53,
+    'My proposed digital twin connects power, drainage and roads. Explore the fixed assumptions behind the city illustration.',
+    [],
+    [],
+  ],
 ];
 const modal = $('#detail'),
   inside = $('#inside');
@@ -230,7 +343,77 @@ try {
     ),
   );
 } catch {}
+// Subjects describe learning topics and related applications, not new qualifications.
+const connections = [
+  [
+    'Artificial intelligence|Machine learning',
+    5,
+    'Risk analysis and model evaluation connect to the learning resources in this collection.',
+  ],
+  [
+    'IoT|Embedded systems',
+    8,
+    'The solar concept places voltage, current and temperature sensing on an ESP32.',
+  ],
+  [
+    'Artificial intelligence|Machine learning',
+    0,
+    'Handwriting recognition needs a reviewer when a name is ambiguous.',
+  ],
+  [
+    'Artificial intelligence|Software',
+    2,
+    'The student prototype explores giving Gemini a task and context.',
+  ],
+  ['Electronics', 4, 'A transistor’s operating point determines how the simulated stage responds.'],
+  [
+    'Electronics|Communications',
+    8,
+    'Remote sensing raises a connectivity question. The concept does not specify a 5G deployment.',
+  ],
+  [
+    'Artificial intelligence',
+    0,
+    'Drafting is one part of the pipeline. Human review remains essential.',
+  ],
+  [
+    'Professional development',
+    7,
+    'Carvel involved shared responsibilities across frontend, data and ML.',
+  ],
+  [
+    'Professional development',
+    3,
+    'The drone concept is another setting for communicating work within a team.',
+  ],
+  ['Artificial intelligence', 5, 'Explore a collection of tools for learning about models.'],
+  [
+    'Artificial intelligence|Software',
+    2,
+    'Compare prompting concepts with the AI Studio prototype.',
+  ],
+  [
+    'Professional development',
+    0,
+    'Explore another public safety topic. This link does not identify a competition submission.',
+  ],
+];
 function progress() {
+  all('.project').forEach((b, i) => b.classList.toggle('visited', explored.has(i)));
+  // The closing drawing is assembled from one tilted loop per visited case.
+  $('.orbit').innerHTML =
+    '<svg viewBox="-155 -155 310 310">' +
+    projects
+      .map(
+        (p, i) => `<ellipse rx="143" ry="73" transform="rotate(${i * 20})"
+      stroke="${explored.has(i) ? '#a2400b' : '#755c4340'}"
+      stroke-width="${explored.has(i) ? 1.6 : 0.75}"/>`,
+      )
+      .join('') +
+    '</svg>';
+  all('.item').forEach((b) =>
+    b.classList.toggle('connected', explored.has(connections[+b.dataset.cert][1])),
+  );
   $('#progress').textContent = explored.size + ' / ' + projects.length;
   try {
     localStorage.setItem(storageKey, JSON.stringify([...explored]));
@@ -247,7 +430,9 @@ function project(i, back = '') {
     title,
     '<p>' +
       desc +
-      '</p><h3>The question</h3><p>' +
+      '</p>' +
+      walkthrough(i) +
+      '<h3>The question</h3><p>' +
       problem +
       '</p><h3>My contribution</h3><p>' +
       role +
@@ -259,9 +444,26 @@ function project(i, back = '') {
       '</div>' +
       back,
   );
+  all('.steps button').forEach(
+    (btn, k) =>
+      (btn.onclick = () => {
+        all('.steps button').forEach((b) => b.setAttribute('aria-pressed', b === btn));
+        $('#insight').textContent = walkthroughs[i][3 + k];
+        $('.steps').style.setProperty('--step', k);
+        if (!reduceMotion.matches)
+          $('#insight').animate(
+            [
+              { opacity: 0.35, translate: '0 5px' },
+              { opacity: 1, translate: '0 0' },
+            ],
+            { duration: 255 },
+          );
+      }),
+  );
 }
 function log() {
   const complete = explored.size === projects.length;
+  const linked = connections.filter(([, i]) => explored.has(i)).length;
   show(
     'Discovery log',
     complete ? 'Collection complete' : 'Projects explored',
@@ -269,12 +471,21 @@ function log() {
       explored.size +
       ' of ' +
       projects.length +
-      ' project stories opened in this browser.</p>' +
+      ' project stories opened in this browser.</p><p>' +
+      linked +
+      ' related credentials marked in the archive.</p>' +
+      (complete
+        ? '<p>You’ve visited every project. All nine rings at the horizon are now lit. <a id="horizon" href="#contact">Visit the horizon</a></p>'
+        : '') +
       projects
-        .map((p, i) => '<div>' + (explored.has(i) ? '✓ Visited · ' : 'Explore · ') + jump(i) + '</div>')
+        .map(
+          (p, i) =>
+            '<div>' + (explored.has(i) ? '✓ Visited · ' : 'Explore · ') + jump(i) + '</div>',
+        )
         .join('') +
       '<button class="pill light" id="reset">Reset progress</button>',
   );
+  if (complete) $('#horizon').onclick = () => modal.close();
   $('#reset').onclick = () => {
     explored.clear();
     progress();
@@ -294,64 +505,148 @@ function recruiter() {
   );
   $('#openarchive').onclick = () => modal.close();
 }
-all('[data-recruit]').forEach((el) => (el.onclick = recruiter));
+all('[data-recruit]').forEach(
+  (el) =>
+    (el.onclick = () => {
+      if (el.closest('nav')) {
+        toggle(false);
+        menu.focus({ preventScroll: true });
+      }
+      recruiter();
+    }),
+);
 document.addEventListener('click', (e) => {
   const p = e.target.closest('[data-project]'),
     c = e.target.closest('[data-cert]');
   if (p) {
-    const from = modal.open ? ($('#reset') ? 'log' : 'recruit') : '';
+    const origin = p.dataset.origin;
+    const from =
+      origin !== undefined ? 'credential' : modal.open ? ($('#reset') ? 'log' : 'recruit') : '';
     project(
       +p.dataset.project,
       from
         ? '<button id="return" class="jump">Return to ' +
-            (from === 'log' ? 'discovery log' : 'recruiter view') +
+            (from === 'credential'
+              ? 'credential'
+              : from === 'log'
+                ? 'discovery log'
+                : 'recruiter view') +
             '</button>'
         : '',
     );
-    if (from) $('#return').onclick = from === 'log' ? log : recruiter;
+    if (from)
+      $('#return').onclick =
+        from === 'credential' ? () => credential(+origin) : from === 'log' ? log : recruiter;
   }
   if (c) {
-    const [id, title, issuer, type, desc, key] = certs[+c.dataset.cert];
-    show(
-      type,
-      title,
-      '<p><b>' +
-        issuer +
-        '</b></p><p>' +
-        desc +
-        '</p><img src="assets/credentials/' +
-        id +
-        '.jpg" alt="' +
-        title +
-        ' credential for Dhureen P"><a href="assets/credentials/' +
-        id +
-        '.jpg" target="_blank" rel="noopener">View full size</a> ' +
-        (key ? '<a href="https://coursera.org/verify/' + key + '">Verify on Coursera</a>' : ''),
-    );
+    const rect = c.getBoundingClientRect();
+    credential(+c.dataset.cert);
+    if (
+      !reduceMotion.matches &&
+      rect.top < innerHeight &&
+      rect.bottom > 0 &&
+      c.classList.contains('item')
+    ) {
+      const end = modal.getBoundingClientRect();
+      const dx = rect.left + rect.width / 2 - end.left - end.width / 2;
+      const dy = rect.top + rect.height / 2 - end.top - end.height / 2;
+      modal.animate(
+        [
+          { translate: dx * 0.26 + 'px ' + dy * 0.26 + 'px', scale: 0.84, opacity: 0.3 },
+          { translate: '0 0', scale: 1, opacity: 1 },
+        ],
+        { duration: 390, easing: 'cubic-bezier(.2,.78,.24,1)' },
+      );
+    }
   }
 });
-function archive(full) {
-  $('#more').setAttribute('aria-expanded', full);
-  $('#more').textContent = full ? 'Show featured credentials' : 'Show all 9 credentials';
-  $('#certs').innerHTML = certs
-    .slice(0, full ? 9 : 3)
-    .map(
-      ([id, title, issuer, type], i) =>
-        '<button class="item" data-cert="' +
-        i +
-        '"><img loading="lazy" src="assets/credentials/' +
-        id +
-        '.jpg" alt=""><b>' +
-        title +
-        '</b><small>' +
-        issuer +
-        '<br>' +
-        type +
-        '</small><strong aria-hidden="true">+</strong></button>',
-    )
-    .join('');
+function credential(i) {
+  const [id, title, issuer, type, desc, key] = certs[i];
+  const [topics, related, reason] = connections[i];
+  const print = id
+    ? `<div class="print"><img src="assets/credentials/${id}.jpg" alt="${title} credential for Dhureen P"></div>
+ <div class="zoom"><button class="light" aria-pressed="false">Zoom in</button>
+ <a href="assets/credentials/${id}.jpg" target="_blank" rel="noopener">Full image ↗</a></div>`
+    : '<p>Public record · Image unavailable</p>';
+  show(
+    type,
+    title,
+    `<p><b>${issuer}</b></p>${print}
+ <p>${desc}</p>${key ? '<a href="https://coursera.org/verify/' + key + '">' + (i === 3 ? 'Coursera record ↗ (details unconfirmed)' : 'Verify on Coursera ↗') + '</a>' : ''}
+ <h3>Related work</h3><p>${reason}</p>
+ <button class="jump" data-project="${related}" data-origin="${i}">${projects[related][0]} ↗</button>
+ <p class="topics">${topics.replaceAll('|', ' · ')}</p>`,
+  );
+  const zoom = $('.zoom button');
+  if (zoom)
+    zoom.onclick = () => {
+      const sheet = $('.print');
+      const on = sheet.classList.toggle('magnified');
+      zoom.textContent = on ? 'Fit image' : 'Zoom in';
+      zoom.setAttribute('aria-pressed', on);
+      sheet.tabIndex = on ? 0 : -1;
+      if (on) {
+        sheet.scrollLeft = (sheet.scrollWidth - sheet.clientWidth) / 2;
+        sheet.focus({ preventScroll: true });
+      }
+    };
 }
+const kind = $('#kind'),
+  subject = $('#subject'),
+  wall = $('#certs');
+for (const type of new Set(certs.map((c) => c[3]))) kind.add(new Option(type, type));
+for (const topic of new Set(connections.flatMap((c) => c[0].split('|'))))
+  subject.add(new Option(topic, topic));
+kind.onchange = subject.onchange = () => archive(!!(kind.value || subject.value));
+function archive(full) {
+  const filtering = !!(kind.value || subject.value);
+  $('#more').hidden = filtering;
+  $('#more').setAttribute('aria-expanded', full);
+  $('#more').textContent = full
+    ? 'Show featured credentials'
+    : 'Show all ' + certs.length + ' credentials';
+  wall.innerHTML = archiveOrder
+    .slice(0, full ? certs.length : 3)
+    .map((i) => {
+      const [id, title, issuer, type] = certs[i];
+      if (
+        (kind.value && kind.value !== type) ||
+        (subject.value && !connections[i][0].split('|').includes(subject.value))
+      )
+        return '';
+      const art = id
+        ? '<img loading="lazy" src="assets/credentials/' + id + '.jpg" alt="">'
+        : '<span class="seal">Text record</span>';
+      return `<button class="item" data-cert="${i}"><span class="mount">${art}</span>
+   <b>${title}</b><small>${issuer}<br>${type}</small><strong aria-hidden="true">+</strong></button>`;
+    })
+    .join('');
+  all('.item').forEach((b) =>
+    b.classList.toggle('connected', explored.has(connections[+b.dataset.cert][1])),
+  );
+  const n = wall.childElementCount;
+  $('#count').textContent = n
+    ? n + ' of ' + certs.length + ' records · Select a credential to explore related work'
+    : 'No matching records. Change a filter or reset both.';
+  if (!n) {
+    const reset = document.createElement('button');
+    reset.textContent = 'Reset filters';
+    reset.className = 'light';
+    reset.onclick = () => {
+      kind.value = subject.value = '';
+      archive(false);
+      subject.focus();
+    };
+    wall.append(reset);
+  }
+}
+$('#layout').onclick = () => {
+  const gallery = wall.classList.toggle('wall');
+  $('#layout').setAttribute('aria-pressed', !gallery);
+  $('#layout').textContent = gallery ? 'List view' : 'Gallery view';
+};
 archive(false);
+
 $('#more').onclick = () => {
   const full = $('#more').getAttribute('aria-expanded') === 'true';
   archive(!full);
@@ -361,18 +656,24 @@ $('#more').onclick = () => {
 function skill(i) {
   all('#map button').forEach((el, k) => el.setAttribute('aria-pressed', k === i));
   const [name, , , desc, work, credentials] = skills[i];
+  const route = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  $('#map .route')?.remove();
+  route.classList.add('route');
+  route.setAttribute('d', 'M147 96L' + skills[i][1] * 3 + ' ' + skills[i][2] * 2);
+  $('#map svg').append(route);
   $('#evidence').innerHTML =
     '<h3>' +
     name +
     '</h3><p>' +
     desc +
     '</p><div class="evidenceLinks">' +
+    (name === 'Research' ? '<a class="jump" href="#lab">Explore the proposal ↗</a>' : '') +
     work.map(jump).join('') +
     credentials.map((c) => '<button data-cert="' + c + '">' + certs[c][1] + '</button>').join('') +
     '</div>';
 }
 $('#map').innerHTML =
-  '<svg aria-hidden="true" viewBox="0 0 300 200"><g fill="none" stroke="#34342d55" stroke-width=".65"><ellipse cx="146" cy="97" rx="124" ry="74" transform="rotate(-17 146 97)"/><ellipse cx="146" cy="97" rx="105" ry="64" transform="rotate(43 146 97)"/><path d="M78 26 147 96 231 40M57 144 147 96 207 168"/></g><g fill="#fc5314"><circle cx="112" cy="61" r="3"/><circle cx="187" cy="69" r="3"/><circle cx="98" cy="122" r="3"/><circle cx="177" cy="132" r="3"/></g></svg>' +
+  '<svg aria-hidden="true" viewBox="0 0 300 200"><g fill="none" stroke="#34342d55" stroke-width=".65"><ellipse cx="146" cy="97" rx="124" ry="74" transform="rotate(-17 146 97)"/><ellipse cx="146" cy="97" rx="105" ry="64" transform="rotate(43 146 97)"/><path d="M78 26 147 96 231 40M57 144 147 96 207 168M231 40 246 106 207 168M147 96 246 106"/></g><g fill="#fc5314"><circle cx="112" cy="61" r="3"/><circle cx="187" cy="69" r="3"/><circle cx="98" cy="122" r="3"/><circle cx="177" cy="132" r="3"/></g></svg>' +
   skills
     .map(([n, x, y]) => '<button style="left:' + x + '%;top:' + y + '%">' + n + '</button>')
     .join('');
@@ -449,6 +750,10 @@ const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
 function feature(i) {
   const p = projects[i];
   $('#art').innerHTML = study(i);
+  $('#art').style.setProperty(
+    '--plate',
+    [0, 1, 4].includes(i) ? 'url(assets/chapter-' + [0, 1, 4].indexOf(i) + '.webp)' : 'none',
+  );
   $('#featurecopy').innerHTML =
     '<h3>' +
     p[0] +
@@ -478,6 +783,9 @@ $('#list').innerHTML = projects
   )
   .join('');
 all('.project').forEach((b, i) => {
+  b.onfocus = () => {
+    if (b.getAttribute('aria-pressed') !== 'true') feature(i);
+  };
   b.onpointerenter = (e) => {
     if (!modal.open && e.pointerType === 'mouse' && b.getAttribute('aria-pressed') !== 'true')
       feature(i);
@@ -487,17 +795,36 @@ all('.project').forEach((b, i) => {
     project(i);
   };
 });
+progress();
 feature(0);
 
+let scenario = 0,
+  inspected = 0;
 function city(state) {
+  scenario = state;
+  const backup = $('#backup').checked;
+  const outage = state === 1;
+  const stopped = outage && !backup;
+  const flooded = state === 2;
+  const blocked = stopped || flooded;
+  const labels = [
+    outage ? 'Offline' : 'Online',
+    stopped ? 'Stopped' : outage ? 'Backup' : 'Running',
+    blocked ? 'Blocked' : 'Open',
+  ];
+  const facts = [
+    'The grid feeds the pump. A local generator can keep the pump running independently during an outage.',
+    'The pump drains a low crossing. This example assumes standing water and enough backup capacity for one pump.',
+    'The crossing needs drainage. In the flood scenario, incoming water exceeds pump capacity even with power.',
+  ];
   const pieces = [],
-    lit = state === 0 ? '#aee3d8' : '#ff692d';
+    lit = !blocked ? '#aee3d8' : '#ff692d';
   for (let a = 0; a < 10; a++)
     for (let b = 0; b < 10; b++) {
       let x = 300 + (a - b) * 28,
         y = 118 + (a + b) * 14;
       let row = a === 3 || b === 6 || b === 2;
-      const affected = (state === 1 && a >= 4) || (state === 2 && b >= 5);
+      const affected = (stopped && a >= 4) || (flooded && b >= 5);
       pieces.push(
         '<path fill="' +
           (row ? (affected ? lit : '#565955') : '#2a2c29') +
@@ -540,11 +867,51 @@ function city(state) {
         );
       pieces.push('</g>');
     }
-  $('#city').innerHTML = '<svg viewBox="0 0 600 435" aria-hidden="true">' + pieces.join('') + '</svg>';
+  const nodes = [
+    [104, 216],
+    [300, 202],
+    [468, 230],
+  ];
+  const names = ['Grid', 'Pump', 'Road'];
+  const color = (i) => ([outage, stopped, blocked][i] ? '#ff9568' : '#96f3e1');
+  const pins = nodes
+    .map(
+      ([x, y], i) => `
+    <g data-node="${i}" transform="translate(${x} ${y})" fill="${color(i)}">
+      <path d="M0 0V-76" stroke="currentColor" stroke-width="1"/>
+      <circle r="8" stroke="#10211d" stroke-width="4"/>
+      <rect x="-57" y="-111" width="114" height="42" rx="21" fill="#0b1718" stroke="${color(i)}"/>
+      <text y="-82" text-anchor="middle" font-size="23" font-weight="700">${names[i]}</text>
+    </g>`,
+    )
+    .join('');
+  $('#city').innerHTML = `<svg viewBox="0 0 600 435" aria-hidden="true">${pieces.join('')}
+    <path d="M104 216L216 272 300 230V202L356 174 468 230" stroke="#072222" stroke-width="9"/>
+    <path class="supply" d="M104 216L216 272 300 230V202" stroke="${color(0)}" stroke-width="4"/>
+    <path class="supply" d="M300 202L356 174 468 230" stroke="${color(2)}" stroke-width="4"/>
+    ${pins}</svg>`;
+  $('#city').onclick = (e) => {
+    const node = e.target.closest('[data-node]');
+    if (node) all('#network button')[Number(node.dataset.node)].click();
+  };
+  $('#city').setAttribute('aria-label', names.map((n, i) => n + ' ' + labels[i]).join(', '));
+  all('#network button').forEach((b, i) => {
+    b.innerHTML = names[i] + '<small>' + labels[i] + '</small>';
+    b.setAttribute('aria-pressed', i === inspected);
+    b.onclick = () => {
+      inspected = i;
+      all('#network button').forEach((el) => el.setAttribute('aria-pressed', el === b));
+      $('#dependency').textContent = facts[i];
+    };
+  });
+  $('#dependency').textContent = facts[inspected];
   $('#scenario').textContent = [
-    'Power reaches the pumping station. Drainage is active and both road corridors are open.',
-    'A power cut stops the pumps. Without backup power, standing water could close the highlighted roads.',
-    'Water blocks a road and limits access to the affected blocks. A repair crew would need a different route.',
+    'Grid power keeps the pump running and the crossing open.' +
+      (backup ? ' Backup stays on standby.' : ''),
+    backup
+      ? 'The grid fails. Backup power keeps the pump running, so the crossing stays open.'
+      : 'The grid fails. The pump stops and water collects at the crossing. Try adding backup power.',
+    'Floodwater overwhelms drainage. Even a powered pump cannot keep the road open. Crews need another route.',
   ][state];
   all('#switches button').forEach((btn, k) => btn.setAttribute('aria-pressed', state === k));
   if (!reduceMotion.matches)
@@ -557,7 +924,41 @@ function city(state) {
     );
 }
 all('#switches button').forEach((b, i) => (b.onclick = () => city(i)));
+$('#backup').onchange = () => city(scenario);
 city(0);
+// Change the field drawing with the selected story. Native details remain usable without motion.
+const stories = all('#about details');
+function field(mode) {
+  const paths = Array.from({ length: 48 }, (_, i) => {
+    const t = i / 47,
+      points = [];
+    for (let u = 0; u <= 100; u++) {
+      const x = u / 100;
+      const wave = [
+        38 * Math.sin(x * 6 + t * 5),
+        48 * Math.cos(x * 15 + t * 3) * Math.sin(x * Math.PI),
+        (t - 0.5) * 130 * Math.cos(x * 6.28),
+        60 * Math.sin(x * 30 + t * 6) * Math.exp(-28 * (x - 0.6) ** 2),
+      ][mode];
+      points.push(x * 500 + ',' + (70 + t * 94 + wave).toFixed(1));
+    }
+    return (
+      '<polyline stroke="' +
+      (i % 12 === 0 ? '#ffe9c5' : '#fa8049') +
+      '" points="' +
+      points.join(' ') +
+      '"/>'
+    );
+  });
+  $('.field').innerHTML = '<svg viewBox="0 0 500 235">' + paths.join('') + '</svg>';
+}
+stories.forEach((story, i) =>
+  story.addEventListener('toggle', () => {
+    if (story.open) field(i + 1);
+    else field(stories.findIndex((d) => d.open) + 1);
+  }),
+);
+field(0);
 let audio;
 const mute = document.createElement('button');
 mute.id = 'mute';
@@ -620,7 +1021,13 @@ document.addEventListener('keydown', (e) => {
 const links = all('#nav a'),
   sections = links.map((a) => $(a.hash));
 function highlight() {
-  let i = sections.findLastIndex((el) => el.getBoundingClientRect().top < innerHeight * 0.43);
+  let i = sections.findLastIndex(
+    (el, k) =>
+      (!links[k].classList.contains('mobile-link') ||
+        innerWidth <= 820 ||
+        innerWidth <= innerHeight) &&
+      el.getBoundingClientRect().top < innerHeight * 0.43,
+  );
   if (scrollY + innerHeight >= document.documentElement.scrollHeight - 3) i = links.length - 1;
   links.forEach((a, k) => {
     if (k === i && !a.hasAttribute('aria-current')) a.setAttribute('aria-current', 'location');
@@ -638,6 +1045,141 @@ function openRecruiterLink() {
 }
 addEventListener('hashchange', openRecruiterLink);
 modal.addEventListener('close', () => {
-  if (location.hash === '#recruiter') history.replaceState(null, '', location.pathname + location.search);
+  if (location.hash === '#recruiter')
+    history.replaceState(null, '', location.pathname + location.search);
 });
 openRecruiterLink();
+
+// Native dialogs retain keyboard dismissal and restore the trigger on close.
+(() => {
+  const panel = $('#palette'),
+    field = $('#palette input'),
+    list = $('#matches');
+  const items = [
+    ...['home', 'work', 'lab', 'study', 'skills', 'archive', 'about', 'contact'].map((id) => {
+      const section = $('#' + id);
+      return [
+        'Chapter',
+        id === 'home' ? 'Home' : section.querySelector('h2').textContent,
+        () => {
+          location.hash = id;
+          section.scrollIntoView();
+        },
+        id,
+      ];
+    }),
+    ['Guide', 'Ask BECOMING', () => $('#ask').click()],
+    ['Profile', 'Recruiter view', recruiter],
+    ...projects.map(([name, type, , , , stack], i) => [
+      'Project',
+      name,
+      () => project(i),
+      type + ' ' + stack,
+    ]),
+    ...certs.map(([, name, issuer], i) => [
+      'Credential',
+      name,
+      () => credential(i),
+      issuer + ' ' + connections[i][0],
+    ]),
+  ];
+  function results() {
+    const q = field.value.toLowerCase().trim();
+    list.replaceChildren();
+    for (const [group, title, run, tags = ''] of items) {
+      if (!(group + ' ' + title + ' ' + tags).toLowerCase().includes(q)) continue;
+      const button = document.createElement('button');
+      const tag = document.createElement('small');
+      tag.textContent = group;
+      button.append(title, tag);
+      button.onclick = () => {
+        panel.close();
+        run();
+      };
+      list.append(button);
+    }
+    if (!list.childElementCount) list.textContent = 'No matches. Try a project, issuer or subject.';
+    list.scrollTop = 0;
+  }
+  field.oninput = results;
+  $('#find').onclick = () => {
+    if (nav.classList.contains('open')) toggle(false);
+    field.value = '';
+    results();
+    panel.showModal();
+    field.focus();
+  };
+  $('#palette button').onclick = () => panel.close();
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k' && !$('dialog[open]')) {
+      e.preventDefault();
+      $('#find').click();
+      return;
+    }
+    if (!panel.open) return;
+    const buttons = all('#matches button');
+    if (!buttons.length) return;
+    if (e.key === 'Enter' && e.target === field) {
+      e.preventDefault();
+      buttons[0].click();
+    }
+    if (['ArrowDown', 'ArrowUp'].includes(e.key)) {
+      e.preventDefault();
+      const i = buttons.indexOf(e.target);
+      if (e.key === 'ArrowUp' && i <= 0) field.focus();
+      else buttons[(i + (e.key === 'ArrowDown' ? 1 : -1)) % buttons.length].focus();
+    }
+  });
+})();
+// Short, event-driven light movement. No render loop when the wall is at rest.
+(() => {
+  const moving = () => !reduceMotion.matches && !document.hidden && !$('dialog[open]');
+  function reset(m) {
+    for (const name of ['--mx', '--my', '--glint']) m.style.removeProperty(name);
+  }
+  wall.addEventListener('pointermove', (e) => {
+    const m = e.target.closest('.item');
+    if (!m || !moving() || e.pointerType === 'touch' || !wall.classList.contains('wall')) return;
+    const rect = m.getBoundingClientRect(),
+      x = (e.clientX - rect.left) / rect.width - 0.5,
+      y = (e.clientY - rect.top) / rect.height - 0.5;
+    m.style.setProperty('--mx', x * 11 + 'deg');
+    m.style.setProperty('--my', -y * 9 + 'deg');
+    m.style.setProperty('--glint', 50 + x * 53 + '%');
+  });
+  wall.addEventListener('pointerout', (e) => {
+    const m = e.target.closest('.item');
+    if (m && !m.contains(e.relatedTarget)) reset(m);
+  });
+  reduceMotion.addEventListener('change', () => all('.item').forEach(reset));
+  let active = false,
+    previous = scrollY,
+    timer;
+  new IntersectionObserver(([entry]) => {
+    active = entry.isIntersecting;
+    previous = scrollY;
+  }).observe(wall);
+  addEventListener(
+    'scroll',
+    () => {
+      if (!active || !moving()) return;
+      const delta = scrollY - previous;
+      previous = scrollY;
+      wall.style.setProperty('--tilt', Math.max(-4, Math.min(4, delta * 0.08)) + 'deg');
+      clearTimeout(timer);
+      timer = setTimeout(() => wall.style.removeProperty('--tilt'), 110);
+    },
+    { passive: true },
+  );
+  const enter = $('.enter');
+  enter.onpointermove = (e) => {
+    if (!moving() || e.pointerType !== 'mouse') return;
+    const box = enter.getBoundingClientRect();
+    enter.style.translate =
+      (e.clientX - box.left - box.width / 2) * 0.055 +
+      'px ' +
+      (e.clientY - box.top - box.height / 2) * 0.08 +
+      'px';
+  };
+  enter.onpointerleave = () => (enter.style.translate = '');
+})();

@@ -1,5 +1,14 @@
 # Art direction and interaction
 
+## Current review · Ivory and Obsidian
+
+Load dist/theme.js before CSS and dist/atelier.css after paper.css. Ivory uses #faf7ef porcelain, #e6ded1 limestone and #89592e bronze. Obsidian uses #151619 graphite, #232428 smoked panels and #eac389 champagne. Use variable Bricolage for titles and Manrope for reading. Never change text or images within an issued certificate. Limit the wall to three columns and keep the phone order linear. See [Current Atelier review](ATELIER.md). Earlier rules below are historical.
+
+
+## Gallery review overrides
+
+Use Bricolage Grotesque for display and Manrope for reading. Paper #fff6df, ink #281c23 and a warm apricot action sit on lavender, amber, mint and clay. A stitched rim identifies navigation. Frost only small surfaces. Keep captions numbered, case access separate from inspection and the key light above left. The illustrated gate and earlier dark visual rules below describe earlier versions. The active origin is now the center of the niche. Keep paper.css after style.css.
+
 The first frame pairs oversized warm-white lettering with the scale of a solitary figure facing a glowing circular opening. The architectural walls frame the name. A visitor can understand the identity and career focus before moving.
 
 ## Visual tokens
@@ -40,3 +49,9 @@ The stage is sticky for four viewport lengths. The portal centre is 49.65% acros
 | [Awwwards](https://www.awwwards.com/) and [CSS Design Awards](https://www.cssdesignawards.com/) | Compare craft, usability and performance. |
 
 These links are references supplied for the project. Keep compositions and assets original.
+
+## Review branch
+
+The aperture is an array of 108 projected brass vanes. The camera and pointer change their depth and angle. Keep the silhouette unobstructed and the rim clear of the name and scroll cue. The name uses Archivo at weight 690 with a warm ivory highlight. Manrope remains the reading face. The chapter diagrams carry the same line motif into the case previews, personal interests and one orbit per visited project. The original WebGL study and its offline turns remain paired.
+
+All seven Aura entries were reachable, with some previews limited to opening frames or loading screens. ITom, Lusion and Active Theory could only be inspected partially. Bruno Simon, Awwwards and CSS Design Awards offered additional examples of orientation cues, optional interaction and typographic hierarchy. No reference assets were imported.

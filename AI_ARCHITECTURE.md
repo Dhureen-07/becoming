@@ -1,0 +1,20 @@
+# Ask BECOMING architecture and configuration
+
+The Atelier browser UI offers chapter-based suggestions and opens credential inspection directly, preserving active filters. The same public corpus, model configuration and privacy boundary apply.
+
+
+The static site loads 25 public records from dist/evidence.json. Regenerate with `node tools/evidence.mjs` and review the diff after changing approved content. Project and credential IDs follow app.js ordering. The remaining records cover the city proposal, education, community and hosted contact routes. No résumé, raw credential, private hosting configuration or chat transcript belongs in this index.
+
+The browser and Node use the same retrieval function. It normalizes accents, favors named entities, uses topic and previous-source hints, and checks terms at word boundaries. Local mode shows matching records and six editorial explanations. Concepts point to related projects, not independent scientific citations. A follow-up carries only the previous source ID. Clear conversation removes visible turns, input and previous ID and cancels the browser request. No history is written to browser storage.
+
+## Server-only setup
+
+1. Use the [OpenAI GPT-5.4 mini model](https://developers.openai.com/api/docs/models/gpt-5.4-mini) with Chat Completions. Create a dedicated restricted project credential with provider usage alerts. In the server's secret manager set OPENAI_API_KEY, BECOMING_MODEL=gpt-5.4-mini and BECOMING_ORIGIN to the exact HTTPS site origin without a trailing slash. For local development use http://127.0.0.1:8198. The template has no key. Never put secrets under dist, in browser variables, URLs or Git.
+2. Run Node 24 from the root with those process variables and `node tools/preview.mjs`. The preview binds to loopback. A local ignored .env file can be loaded explicitly with `node --env-file=.env tools/preview.mjs`. Restart when records or file inventory change.
+3. Keep public pages static. For production proxy only same-origin POST /api/ask and GET /assistant.json to the service over HTTPS. Prevent caching of configuration and responses. Set equivalent security headers on the public host. Confirm origin checks, body limits, shared quotas, cost cutoff and a privacy notice before enabling. A static deployment has no server function by itself. Remove credentials and restart to disable.
+4. The browser discloses the provider in live mode. The endpoint forwards question, previous matching name and at most five public records. No model tools or private retrieval. Requests set store false and a 480-token output cap. This setting alone does not guarantee zero provider retention. The client renders text and constructs only locally known actions. Abort stops the browser wait, upstream work may still incur cost.
+5. Test with a fresh isolated process. Run `node tools/live-eval.mjs --spend` only after approving charges. It sends the synthetic dataset slowly to loopback and saves responses under ignored .qa. Manually check every factual assertion against cited records, assess engineering explanations, document unsupported claims and review refusals. Count unsupported factual answers over total answers and correct grounded or appropriate refusal turns over all questions. Do not substitute term matches for human review.
+
+## Limits
+
+No live key was available. In-memory limits of eight requests per minute and 100 attempts per process can be exhausted by one visitor. Origin is not authentication. Pattern checks reduce obvious misuse and cannot guarantee injection resistance or personal data detection. General engineering explanations may be uncited. Mock tests do not prove model fidelity. At the [documented model rates](https://developers.openai.com/api/docs/models/gpt-5.4-mini) of $0.75 and $4.50 per million input and output tokens, a hypothetical three-turn conversation averaging 1,000 uncached input and 180 output tokens per turn costs about $0.00468. Actual usage is unknown. Local retrieval has zero model calls.

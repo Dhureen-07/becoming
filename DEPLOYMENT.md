@@ -1,5 +1,10 @@
 # Releases and synchronization
 
+Review candidate only. Include theme.js and atelier.css in the reviewed runtime. Preserve existing hosting bindings and check both themes, the archive and keyboard search in staging. Follow the explicit release and rollback process below.
+
+
+For the current review candidate see [gallery delivery](QUALITY_REPORT.md) and [server configuration](AI_ARCHITECTURE.md). The kinetic handoff below is historical. Keep public records and browser files under dist. Server and QA tools stay outside that root.
+
 [Production](https://dhureen-p.workspace-068979.chatgpt.site/) is the existing ChatGPT Site. GitHub holds a runnable public export. The runtime lives in dist. The three PNG originals, docs and tools stay outside the served directory. There are no build secrets or required environment variables.
 
 ## Routine development
@@ -29,3 +34,9 @@ For an intentional production release the **current tip of main** must be author
 4. For a GitHub-originated release, apply the reviewed delta to the existing hosting checkout. Preserve its local résumé, download actions, email actions and private hosting configuration. A blind copy back would make the public links point to themselves. Validate the preview, then publish to the same Site only when authorized.
 5. Verify entry, recruiter mode, case studies, fonts, contact and résumé on the production URL. Export again. From the matching public checkout run `node tools/release.mjs --record PUBLISHED_SOURCE_SHA` using the actual 40-character Site source revision. Run the verification again without flags. Commit reviewed files and manifest together. This command records hashes only.
 6. If a release fails, restore the last verified version on the same Site, verify it, then reconcile GitHub with a revert commit. Retain history and avoid force pushes.
+
+## Review branch handoff
+
+1. Review the changes from 4ac7038 to review/kinetic-atlas. Keep the existing production revision available for rollback. Resolve the separate privacy issue on main before a release. A normal merge preserves files already on main.
+2. Use the existing Site and transfer only the reviewed dist changes. Include assets/gate.avif with image/avif MIME type and keep its WebP fallback. Reapply the hosted-only résumé and email actions to the hosting copy. Serve compressed text. Test those actions in a private hosting preview.
+3. Follow the scheduled synchronization or manual reconciliation steps above only after review and explicit publication intent. Confirm the live revision, verify the public export and refresh the published hashes only after a successful release. Roll back to version 3 if verification fails.
